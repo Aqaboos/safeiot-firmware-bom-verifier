@@ -24,6 +24,7 @@ python -m pip install -r requirements.txt
 python fixtures.py .artifacts/demo
 python verify.py .artifacts/demo
 python benchmark.py .artifacts/benchmark
+python ablation.py .artifacts/benchmark --output .artifacts/benchmark/ablation.json
 python -m unittest -v
 python audit.py .artifacts/benchmark/golden .artifacts/benchmark/variant-int8
 python verify.py .artifacts/benchmark/cases/24-other-build-declarations-rebound
@@ -48,6 +49,8 @@ Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid i
 
 The verifier first rejects structurally invalid CycloneDX BOMs, duplicate JSON object keys, duplicate BOM references and cryptographic asset types outside its certificate profile. An omitted supported component is a discrepancy when its evidence is available. Missing claim fields or unobservable evidence can make a check inconclusive. A section must be present in exactly one compatible loadable segment; overlapping mappings are inconclusive because the bytes at runtime could differ from the section's file bytes. Signer trust, certificate validity, model name, model behavior, runtime compatibility and actual runtime use lie outside the supported claims. The fixture runtime does not perform inference.
 
+[Extension guide](docs/EXTENDING.md): adding a device or image format, a BOM parser, a rule, and labeled benchmark cases.
+
 ## Controlled benchmark
 
 The benchmark compiles a freestanding x86-64 ELF with a float model, then evaluates 22 labeled cases. It compiles a separate int8 ELF with a different model, certificate, and embedded version, then adds a clean control and two cross-release mix-ups. Both builds use the same fixture design. The benchmark freezes expected changes separately from the verifier, compares the full observed rule set, and records timings and results in .artifacts/benchmark/benchmark.json.
@@ -55,17 +58,18 @@ The benchmark compiles a freestanding x86-64 ELF with a float model, then evalua
 | Method | Contradictions detected | False alarms | Inconclusive |
 | --- | ---: | ---: | ---: |
 | Firmware BOM Evidence Verifier | 16 / 16 | 0 | 5 |
+| Component checks only, with both cross-BOM rules removed | 13 / 16 | 0 | 3 |
 | Official schema validation only | 0 / 16 | 0 | 0 |
 | Independent firmware SHA-256 comparison across BOM subjects | 4 / 16 | 0 | 1 |
 
-The schema baseline accepts all 75 structurally valid documents in this semantic benchmark. These are controlled results, with no estimate of accuracy on unknown firmware. Two cross-release cases test the exact failure the demo illustrates.
+The component-only ablation reruns the same 25 bundles with exactly the two cross-BOM rule blocks removed; the other six per-rule outputs are checked for equality. It misses the wrong runtime reference, wrong signer reference, and invalid packaged model signature cases, each of which it labels verified. The [case-level result](results/ablation-results.json) records all 25 outcomes. The schema baseline accepts all 75 structurally valid documents in this semantic benchmark. These are controlled results, with no estimate of accuracy on unknown firmware. Two cross-release cases test the exact failure the demo illustrates.
 
 The automated regression tests separately require rejection for a malformed BOM, duplicate JSON key, duplicate reference and out-of-profile crypto asset type. They check report byte ranges, require an unsupported ELF to yield an inconclusive result even when all three firmware digests agree, and reject evidence from overlapping load mappings. When the adjacent Zephyr bundle is present, the test also checks the ARM case and four one-byte asset mutations with the firmware hashes rebound. The audit extracts section bytes with GNU objcopy, compares them with build inputs, verifies signatures with OpenSSL, and checks the two synthetic runtime symbols in each linker map.
 
 ## Contest fit
 
-The contribution is a small, reproducible profile that ties three kinds of BOM to the same release and reports the evidence for contradictions. CycloneDX defines the underlying inventory format, and tools such as Zephyr west spdx already generate build inventories. The prototype focuses on artifact comparison. Both the freestanding benchmark and the Zephyr-linked ARM build embed real TFLite model bytes and synthetic credentials. The test signers have publicly derivable keys. Production or vendor firmware coverage remains an important contest gate.
+The contribution is a small, reproducible profile that ties three kinds of BOM to the same release and reports the evidence for contradictions. CycloneDX defines the underlying inventory format, and tools such as Zephyr west spdx already generate build inventories. The prototype focuses on artifact comparison. Both the freestanding benchmark and the Zephyr-linked ARM build embed real TFLite model bytes and synthetic credentials. The test signers have publicly derivable keys. Testing vendor firmware would broaden the evaluation; the present controlled results do not estimate performance on unknown devices.
 
-Track 2 calls for a public permissively licensed GitHub repository, an ACM-format PDF with up to five main pages and up to two more for references and appendices, and a video up to five minutes using the official template. Entry is free and allows solo entrants or teams of up to four. The December 10, 2026, 11:59 p.m. AoE cutoff is December 11 at 2:59 p.m. in Riyadh. Awards of $2,500, $1,000 and $800 are across both tracks and subject to organizer checks. An organizer announcement warned that cash prizes may be restricted to U.S.-based participants; Saudi cash eligibility was not resolved as of 28 November 2026. [SafeIoT Hackathon](https://safe-iot.com/#hackathon) · [Track 2 rules](https://docs.google.com/document/d/1XnCAlX3qjhVQM1xQTWx8th_L-iPoZyyqnb_N_99s_3Y/edit) · [Pitch template](https://docs.google.com/presentation/d/1Spw4jJY4EMfca-S9v5YgR1F6E7alMJ3g0vhYLiVTcyE/) · [Organizer announcement](https://lists.spdx.org/g/spdx/topics?index=22079546)
+The project addresses [SafeIoT Track 2](https://safe-iot.com/#hackathon): verification of software, cryptographic, and AI BOM claims against IoT firmware. It is a research prototype with controlled examples and explicit abstentions, not a general firmware inventory generator. See the [track requirements](https://docs.google.com/document/d/1XnCAlX3qjhVQM1xQTWx8th_L-iPoZyyqnb_N_99s_3Y/edit) for the competition context.
 
 [CycloneDX specification](https://cyclonedx.org/specification/overview/) · [Zephyr TFLite Micro sample](https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/modules/tflite-micro/hello_world) · [Zephyr SBOM documentation](https://docs.zephyrproject.org/latest/develop/west/zephyr-cmds.html)

@@ -14,6 +14,11 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
+      - name: Controlled benchmark and cross-BOM ablation
+        run: |
+          python benchmark.py .artifacts/benchmark
+          python ablation.py .artifacts/benchmark --output .artifacts/benchmark/ablation.json
+          python audit.py .artifacts/benchmark/golden .artifacts/benchmark/variant-int8
       - name: Clean example
         run: python verify.py examples/clean > clean-result.json
       - name: Mixed-release example
