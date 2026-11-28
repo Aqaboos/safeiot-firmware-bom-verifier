@@ -54,7 +54,8 @@ def component_verifier():
     baseline = ModuleType("component_only_verify")
     baseline.__file__ = str(source_path)
     exec(compile(source[:start] + source[end:], str(source_path), "exec"), baseline.__dict__)
-    return baseline.verify, hashlib.sha256(source_bytes).hexdigest()
+    # Git checkouts may use CRLF or LF; identify the source we actually compile.
+    return baseline.verify, hashlib.sha256(source.encode("utf-8")).hexdigest()
 
 
 def packaged_signature(firmware, component_checks):
