@@ -1,0 +1,34 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "controlled-safeiot-fixture",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "SafeIoT float synthetic fixture signer",
+      "bom-ref": "urn:safeiot:fixture:certificate",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee5ec9473295a8df4f04eb3879f210e9fff44db652c07bae904a34c3ab2cf606"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate"
+      }
+    }
+  ]
+}

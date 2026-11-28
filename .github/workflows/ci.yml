@@ -1,0 +1,27 @@
+name: verifier checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Clean example
+        run: python verify.py examples/clean > clean-result.json
+      - name: Mixed-release example
+        run: |
+          set +e
+          python verify.py examples/mixed-release > mixed-result.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          python -c 'import json; r=json.load(open("mixed-result.json")); assert r["status"] == "contradicted"; assert sum(c["status"] == "contradicted" for c in r["checks"]) == 3'
+          cmp mixed-result.json examples/mixed-release/expected-report.json

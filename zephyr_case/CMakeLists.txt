@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20.0)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(safeiot_zephyr_evidence)
+target_sources(app PRIVATE main.c assets.S runtime.c)
+target_compile_options(app PRIVATE "-Wa,-I${CMAKE_CURRENT_SOURCE_DIR}/assets")
+zephyr_linker_sources(SECTIONS evidence.ld)
