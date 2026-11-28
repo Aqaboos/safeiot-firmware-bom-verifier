@@ -22,6 +22,8 @@ In a negative check, flipping one bit with XOR `0x01` at zero-based file offset 
 
 The main SafeIoT verifier requires a dedicated `.safebom.model` section. The upstream sample places its model within shared `.rodata`. The main verifier can identify that enclosing section, but its model rule cannot verify this artifact. This supplemental check verifies the symbol’s byte range using upstream source. The case has no release signer or SafeIoT descriptors.
 
+An optional [single-claim AI-BOM adapter](MODEL_CHECK.md) compares a CycloneDX model declaration with the same unmodified executable. It accepts the matching declaration and rejects a one-character model hash change while the firmware bytes stay fixed. This is separate from the main three-BOM verifier and provides no signer or publisher assurance.
+
 ## Rebuild and rerun
 
 Install Zephyr’s [Linux host dependencies](https://github.com/zephyrproject-rtos/zephyr/blob/3568e1b6d5cdd51a6b964a2a1d6d29200fea2056/doc/develop/getting_started/installation_linux.rst), including GCC, G++, CMake, Ninja, devicetree compiler, Git and Python. Initialize a west workspace with the Zephyr `v4.3.0` manifest. Create `.venv` at that workspace’s root with the `west` package and install `zephyr/scripts/requirements-base.txt` plus `pyelftools`. The build script fetches the pinned optional module itself.

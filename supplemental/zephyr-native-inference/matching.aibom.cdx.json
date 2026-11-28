@@ -1,0 +1,31 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "Zephyr v4.3.0 native_sim TFLite Micro sample",
+      "version": "4.3.0",
+      "hashes": [
+        {
+          "content": "0040fe56469f6a08faae2c8a1e5649a8e8f8af456ff55e66973c0a2816adca42",
+          "alg": "SHA-256"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "Upstream TFLite Micro sine model",
+      "bom-ref": "urn:safeiot:zephyr-native-sim:sine-model",
+      "hashes": [
+        {
+          "content": "b8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc",
+          "alg": "SHA-256"
+        }
+      ]
+    }
+  ]
+}

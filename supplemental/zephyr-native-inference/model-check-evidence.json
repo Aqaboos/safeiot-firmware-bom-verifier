@@ -1,0 +1,37 @@
+{
+  "binary_added_commit": "c064eb5",
+  "matching": {
+    "exit_code": 0,
+    "result": {
+      "status": "MATCH",
+      "elf_sha256": "0040fe56469f6a08faae2c8a1e5649a8e8f8af456ff55e66973c0a2816adca42",
+      "model": {
+        "symbol": "g_model",
+        "section": ".rodata",
+        "file_offset": 70280,
+        "virtual_address": "0x411288",
+        "size": 2488,
+        "observed_sha256": "b8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc",
+        "bom_ref": "urn:safeiot:zephyr-native-sim:sine-model",
+        "claimed_sha256": "b8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc"
+      }
+    }
+  },
+  "mismatching": {
+    "exit_code": 1,
+    "result": {
+      "status": "MODEL_HASH_MISMATCH",
+      "elf_sha256": "0040fe56469f6a08faae2c8a1e5649a8e8f8af456ff55e66973c0a2816adca42",
+      "model": {
+        "symbol": "g_model",
+        "section": ".rodata",
+        "file_offset": 70280,
+        "virtual_address": "0x411288",
+        "size": 2488,
+        "observed_sha256": "b8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc",
+        "bom_ref": "urn:safeiot:zephyr-native-sim:sine-model",
+        "claimed_sha256": "a8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc"
+      }
+    }
+  }
+}
