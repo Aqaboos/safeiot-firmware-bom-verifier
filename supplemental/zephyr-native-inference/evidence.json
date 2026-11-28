@@ -1,0 +1,14 @@
+{
+  "elf_sha256": "0040fe56469f6a08faae2c8a1e5649a8e8f8af456ff55e66973c0a2816adca42",
+  "architecture": "EM_X86_64",
+  "elf_type": "ET_EXEC",
+  "model_symbol": "g_model",
+  "containing_section": ".rodata",
+  "whole_section": false,
+  "file_offset": 70280,
+  "virtual_address": "0x411288",
+  "model_bytes": 2488,
+  "model_sha256": "b8ba5f16b2427f043058c4ee9d22558dc31a7f162a0e2f053712118088d524dc",
+  "matches_upstream_source_array": true,
+  "unique_file_backed_load_mapping": true
+}
