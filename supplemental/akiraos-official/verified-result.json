@@ -1,0 +1,25 @@
+{
+  "publisher_claim": {
+    "json_pointer": "/components/1/version",
+    "name": "zephyr",
+    "version": "v4.3.0"
+  },
+  "publisher_elf_sha256": "de8f86393d1ce9b5cc4bba4d0441689ff6467051f83ca46afdb4abac3a77affc",
+  "publisher_sbom_sha256": "1953e1e973fee967cc1b2cb96df036b8236236d9282e9e818e8a9b271fb446bf",
+  "publisher_checksum_list_sha256": "cd5112a173334a04e32e6efc69713fe2fceecd629a5fb742def990c93a6ef22c",
+  "observed_firmware": {
+    "version": "v4.3.0",
+    "section": "rodata",
+    "file_offset": "0x78d46",
+    "byte_length": 40,
+    "boot_banner_file_offset": "0x53988",
+    "boot_banner_literal_file_offset": "0x53990",
+    "boot_banner_literal_value": "0x88c46",
+    "printk_virtual_address": "0x65030"
+  },
+  "status": "verified",
+  "evaluator_authored_wrong_version_control": {
+    "claimed_version": "v4.3.1",
+    "status": "contradicted"
+  }
+}

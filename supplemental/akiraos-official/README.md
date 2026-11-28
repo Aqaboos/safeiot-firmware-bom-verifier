@@ -26,6 +26,8 @@ python supplemental/akiraos-official/test_check_zephyr.py .artifacts/akiraos-off
 
 The original publisher claim is `zephyr` version `v4.3.0` at `/components/1/version`. The released ARM ELF's named `boot_banner` function references a banner reporting `v4.3.0`. That ARM Thumb function loads its statically referenced banner into register r0 and branches to the named `printk` function. The checked string is in allocated, file-backed `rodata`. The evaluator-authored `v4.3.1` wrong-version control is contradicted using the same unchanged firmware evidence. The check does not trace a startup call path or execute the firmware.
 
+The checked-in [recorded JSON result](verified-result.json) includes the publisher asset hashes and the observed byte offsets. The test suite compares a fresh run with that record.
+
 The tests also modify the banner pointer in memory while leaving the correct banner bytes in the ELF. The evidence rule abstains because the firmware code no longer points to that banner. Running the main supplemental entry point on any modified asset fails the initial checksum check.
 
 The checker exits 0 for a verified publisher claim and 1 for either contradiction or abstention; its JSON `status` field distinguishes the latter two outcomes. The executable mapping check and opcode decoding are specific to this pinned ARM release.

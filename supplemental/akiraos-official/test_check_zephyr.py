@@ -1,5 +1,6 @@
 """Regression checks against the three original publisher assets."""
 import argparse
+import json
 import unittest
 from pathlib import Path
 
@@ -15,6 +16,8 @@ class ExternalZephyrTests(unittest.TestCase):
 
     def test_publisher_claim(self):
         report = evaluate(self.assets)
+        recorded = json.loads((Path(__file__).parent / "verified-result.json").read_text(encoding="utf-8"))
+        self.assertEqual(report, recorded)
         self.assertEqual(report["publisher_claim"], {
             "json_pointer": "/components/1/version", "name": "zephyr", "version": "v4.3.0",
         })
