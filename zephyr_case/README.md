@@ -19,4 +19,6 @@ The build script creates a fixture in the west workspace, copies the app and ass
 
 `check.sh` checks that ELF sections match the generated asset bytes and that four one-byte modifications are rejected. It then creates `zephyr_case/arm-bundle` for the main verifier. The committed reference bundle contains the exact ELF and three BOMs used in the pitch, its byte-range extraction evidence, and the expected verifier report. The local validated bundle passed eight checks and had firmware SHA-256 `2879eaf5d6aa5c7052a60956a367ed58dae5a6d1f4a7385fcbceabac54d8269e`. CI checks the committed report byte for byte. Another build can have a different ELF hash and should be evaluated on its own output.
 
+The compiled ARM firmware carries [third-party notices and license terms](../THIRD_PARTY_NOTICES.md#zephyr-nrf52840-arm-firmware). Include them with redistributed copies of the ELF.
+
 The public example bundles at `examples/` offer a much smaller first run and do not require a Zephyr toolchain.

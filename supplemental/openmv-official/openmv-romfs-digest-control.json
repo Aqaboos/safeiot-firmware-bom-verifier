@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "02e415575caac4730ef6a47113267f1b7153fe0337845adf4cd8b4cfd0c9528d",
+  "archive_bom_or_manifest_candidates": [],
+  "board": "OPENMV4P",
+  "declaration": {
+    "type": "tflite",
+    "path": "{TOP}/lib/models/fomo_face_detection.tflite",
+    "alignment": 16,
+    "optimize": "Performance"
+  },
+  "manifest_sha256": "bf26ac614f29f00ee1ac58d36936d295c8550be853081f8424d1da7dfa485332",
+  "reference_model_sha256": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+  "member": "OPENMV4P/romfs0.img",
+  "member_sha256": "74253ccfd248b17b7bb608945d0e4a20530ff1c018b056e2c2ecfb5a4b442717",
+  "model_file_offset": 7872,
+  "model_length": 57040,
+  "model_sha256": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+  "firmware_elf_sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+  "firmware_elf_machine": 40,
+  "firmware_elf_exact_model_occurrences": 0,
+  "compared_sha256": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb5",
+  "digest_source": "local control",
+  "status": "contradicted"
+}

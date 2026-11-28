@@ -1,0 +1,99 @@
+{
+  "status": "contradicted",
+  "firmware_sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+  "checks": [
+    {
+      "rule": "software.firmware_binding",
+      "status": "contradicted",
+      "claim": "b152864b105954e10c04ab89d8cb27b8a7d6198dcb456b8ebade23bc33c09bb8",
+      "observed": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+      "evidence": {
+        "file": "firmware.elf",
+        "offset": 0,
+        "length": 10868352,
+        "sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc"
+      },
+      "declaration": "sbom.cdx.json"
+    },
+    {
+      "rule": "crypto.firmware_binding",
+      "status": "contradicted",
+      "claim": "b152864b105954e10c04ab89d8cb27b8a7d6198dcb456b8ebade23bc33c09bb8",
+      "observed": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+      "evidence": {
+        "file": "firmware.elf",
+        "offset": 0,
+        "length": 10868352,
+        "sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc"
+      },
+      "declaration": "cbom.cdx.json"
+    },
+    {
+      "rule": "model.firmware_binding",
+      "status": "contradicted",
+      "claim": "b152864b105954e10c04ab89d8cb27b8a7d6198dcb456b8ebade23bc33c09bb8",
+      "observed": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+      "evidence": {
+        "file": "firmware.elf",
+        "offset": 0,
+        "length": 10868352,
+        "sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc"
+      },
+      "declaration": "aibom.cdx.json"
+    },
+    {
+      "rule": "software.embedded_runtime_metadata",
+      "status": "unverifiable",
+      "claim": [
+        "fixture-runtime",
+        "1.0.0"
+      ],
+      "observed": null,
+      "evidence": null,
+      "declaration": "sbom.cdx.json"
+    },
+    {
+      "rule": "crypto.certificate_fingerprint",
+      "status": "unverifiable",
+      "claim": "ee5ec9473295a8df4f04eb3879f210e9fff44db652c07bae904a34c3ab2cf606",
+      "observed": null,
+      "evidence": null,
+      "declaration": "cbom.cdx.json"
+    },
+    {
+      "rule": "model.digest",
+      "status": "unverifiable",
+      "claim": "ee939863195ca37ce063b18e14fb82aa0d98db6596ba41095757f6b560da1070",
+      "observed": null,
+      "evidence": null,
+      "declaration": "aibom.cdx.json"
+    },
+    {
+      "rule": "cross.model_runtime_metadata",
+      "status": "unverifiable",
+      "claim": "urn:safeiot:fixture:runtime",
+      "observed": null,
+      "evidence": {
+        "model": null,
+        "runtime": null,
+        "software_bom": "sbom.cdx.json",
+        "model_bom": "aibom.cdx.json"
+      },
+      "declaration": "aibom.cdx.json"
+    },
+    {
+      "rule": "cross.model_signer",
+      "status": "unverifiable",
+      "claim": "urn:safeiot:fixture:certificate",
+      "observed": null,
+      "evidence": {
+        "model": null,
+        "certificate": null,
+        "signature": null,
+        "crypto_bom": "cbom.cdx.json",
+        "model_bom": "aibom.cdx.json"
+      },
+      "declaration": "aibom.cdx.json"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+Zephyr nRF52840 ARM firmware third-party notices
+
+These notices accompany zephyr_case/arm-bundle/firmware.elf.
+The repository notice identifies the corresponding pinned source revisions.
+
+Nordic Semiconductor nrfx (BSD-3-Clause)
+========================================
+
+nrfx/drivers/include/nrf_bitmask.h
+Copyright (c) 2016 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/include/nrfx_clock.h
+Copyright (c) 2016 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/include/nrfx_power_clock.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/include/nrfx_ppi.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/nrfx_common.h
+Copyright (c) 2017 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/src/nrfx_clock.c
+Copyright (c) 2016 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/src/nrfx_gpiote.c
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/drivers/src/nrfx_ppi.c
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_clock.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_common.h
+Copyright (c) 2020 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_gpio.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_gpiote.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_power.h
+Copyright (c) 2017 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_ppi.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_rtc.h
+Copyright (c) 2014 - 2025, Nordic Semiconductor ASA
+nrfx/hal/nrf_uarte.h
+Copyright (c) 2015 - 2025, Nordic Semiconductor ASA
+nrfx/haly/nrfy_gpio.h
+Copyright (c) 2021 - 2025, Nordic Semiconductor ASA
+nrfx/haly/nrfy_gpiote.h
+Copyright (c) 2021 - 2025, Nordic Semiconductor ASA
+nrfx/haly/nrfy_rtc.h
+Copyright (c) 2021 - 2025, Nordic Semiconductor ASA
+nrfx/helpers/nrfx_flag32_allocator.c
+Copyright (c) 2021 - 2025, Nordic Semiconductor ASA
+nrfx/helpers/nrfx_flag32_allocator.h
+Copyright (c) 2021 - 2025, Nordic Semiconductor ASA
+nrfx/helpers/nrfx_gppi_ppi.c
+Copyright (c) 2022 - 2025, Nordic Semiconductor ASA
+nrfx/mdk/nrf52_erratas.h
+Copyright (c) 2010 - 2025, Nordic Semiconductor ASA All rights reserved.
+nrfx/mdk/system_nrf52840.c
+Copyright (c) 2010 - 2025, Nordic Semiconductor ASA All rights reserved.
+nrfx/soc/nrfx_coredep.h
+Copyright (c) 2018 - 2025, Nordic Semiconductor ASA
+
+License terms for nrfx/drivers/include/nrf_bitmask.h, nrfx/drivers/include/nrfx_clock.h, nrfx/drivers/include/nrfx_power_clock.h, nrfx/drivers/include/nrfx_ppi.h, nrfx/drivers/nrfx_common.h, nrfx/drivers/src/nrfx_clock.c, nrfx/drivers/src/nrfx_gpiote.c, nrfx/drivers/src/nrfx_ppi.c, nrfx/hal/nrf_clock.h, nrfx/hal/nrf_common.h, nrfx/hal/nrf_gpio.h, nrfx/hal/nrf_gpiote.h, nrfx/hal/nrf_power.h, nrfx/hal/nrf_ppi.h, nrfx/hal/nrf_rtc.h, nrfx/hal/nrf_uarte.h, nrfx/haly/nrfy_gpio.h, nrfx/haly/nrfy_gpiote.h, nrfx/haly/nrfy_rtc.h, nrfx/helpers/nrfx_flag32_allocator.c, nrfx/helpers/nrfx_flag32_allocator.h, nrfx/helpers/nrfx_gppi_ppi.c, nrfx/soc/nrfx_coredep.h.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from this
+   software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+License terms for nrfx/mdk/nrf52_erratas.h, nrfx/mdk/system_nrf52840.c.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+
+3. Neither the name of Nordic Semiconductor ASA nor the names of its
+  contributors may be used to endorse or promote products derived from this
+  software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL NORDIC SEMICONDUCTOR ASA OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+Arm Limited (Apache-2.0)
+========================
+
+nrfx/mdk/system_nrf52.c
+Copyright (c) 2009-2025 ARM Limited. All rights reserved.
+nrfx/mdk/system_nrf52_approtect.h
+Copyright (c) 2009-2025 ARM Limited. All rights reserved.
+CMSIS/Core/Include/cmsis_gcc.h
+Copyright (c) 2009-2023 Arm Limited. All rights reserved.
+CMSIS/Core/Include/core_cm4.h
+Copyright (c) 2009-2024 Arm Limited. All rights reserved.
+CMSIS/Core/Include/m-profile/armv7m_mpu.h
+Copyright (c) 2017-2020 Arm Limited. All rights reserved.
+CMSIS/Core/Include/m-profile/cmsis_gcc_m.h
+Copyright (c) 2009-2023 Arm Limited. All rights reserved.
+
+See CMSIS_APACHE_2_0.txt for the Apache License, Version 2.0.
+
+GNU libgcc (GPL-3.0-or-later WITH GCC-exception-3.1)
+====================================================
+
+libgcc/config/arm/bpabi.S
+Copyright (C) 2003-2023 Free Software Foundation, Inc.
+libgcc/libgcc2.c
+Copyright (C) 1989-2023 Free Software Foundation, Inc.
+libgcc/config/arm/lib1funcs.S
+Copyright (C) 1995-2023 Free Software Foundation, Inc.
+
+See GCC_COPYING3.txt and GCC_COPYING_RUNTIME.txt for the license and exception.
