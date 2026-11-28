@@ -1,0 +1,54 @@
+{
+  "publisher": "PX4",
+  "scope": "One SPDX-declared NuttX revision corroborated by firmware metadata",
+  "offset_basis": "zero-based bytes in the decompressed flash payload, hex",
+  "status": "pass",
+  "target": "px4_fmu-v6x_default",
+  "board_id": 53,
+  "assets": {
+    "sbom": {
+      "url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.sbom.spdx.json",
+      "sha256": "84af9270d4b5af46483a1e74ed69a25ff1bb9339c41332a879d318d5ba782722"
+    },
+    "firmware": {
+      "url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4",
+      "sha256": "5ceed73f42ec423e9b178e9518a0aa0b5553e7538b52cd6a217ce2bced788ea8"
+    },
+    "control": {
+      "url": "https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6x_default.px4",
+      "sha256": "8f2c42787163b71e00758205ab0bed9df1669fd26d7a9f42d6f995cbabba0d7f"
+    }
+  },
+  "positive": {
+    "release": "v1.18.0",
+    "spdx_version": "SPDX-2.3",
+    "spdx_packages": 273,
+    "spdx_firmware_version": "v1.18.0-dirty",
+    "spdx_files_analyzed": false,
+    "spdx_component": "NuttX",
+    "spdx_revision": "3cc0c49601597d4a0c4df43b134b0dbc633dd04c",
+    "spdx_component_files_analyzed": false,
+    "firmware_wrapper_git_identity": "v1.18.0",
+    "payload_bytes": 1948136,
+    "payload_sha256": "423a19b4d0e3212aed69d12d3080f5cb7aee621ac6cd7042c70ec4096b51146f",
+    "revision_offset": "0x186503",
+    "nuttx_version_string": "v12.12.0",
+    "nuttx_version_offset": "0x1864fa",
+    "nsh_banner_offset": "0x189634",
+    "older_revision_present": false
+  },
+  "control": {
+    "release": "v1.17.0",
+    "tagged_nuttx_gitlink": "fb2fadf6f599c1406f052db013efd00a2518e72c",
+    "tagged_nuttx_gitlink_url": "https://api.github.com/repos/PX4/PX4-Autopilot/git/trees/v1.17.0?recursive=1",
+    "payload_bytes": 1959920,
+    "payload_sha256": "44669f935e2e6516509697c68b9f2d2f33da95230e7c52c913ac9894565e9d02",
+    "revision_offset": "0x18a70c",
+    "positive_revision_present": false
+  },
+  "limits": [
+    "The SPDX, firmware and source share a publisher.",
+    "The runtime revision string does not prove full linked-code identity.",
+    "No CBOM or AI-BOM was validated."
+  ]
+}
