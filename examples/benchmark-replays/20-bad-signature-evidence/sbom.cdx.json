@@ -1,0 +1,26 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "controlled-safeiot-fixture",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba4a4f4d71dc0f614969bae148576f6167c8d7caa18222a47046193946e3233c"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "fixture-runtime",
+      "version": "1.0.0",
+      "bom-ref": "urn:safeiot:fixture:runtime"
+    }
+  ]
+}

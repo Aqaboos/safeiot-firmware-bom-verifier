@@ -1,0 +1,41 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "controlled-safeiot-fixture",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba4a4f4d71dc0f614969bae148576f6167c8d7caa18222a47046193946e3233c"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "TFLite Micro Sine Model (float)",
+      "bom-ref": "urn:safeiot:fixture:model",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee939863195ca37ce063b18e14fb82aa0d98db6596ba41095757f6b560da1070"
+        }
+      ],
+      "properties": [
+        {
+          "name": "safeiot:runtime:ref",
+          "value": "urn:safeiot:fixture:runtime"
+        },
+        {
+          "name": "safeiot:signer:ref",
+          "value": "urn:safeiot:fixture:certificate"
+        }
+      ]
+    }
+  ]
+}
