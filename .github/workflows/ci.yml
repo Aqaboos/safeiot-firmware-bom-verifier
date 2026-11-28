@@ -22,9 +22,14 @@ jobs:
         run: |
           python benchmark.py .artifacts/benchmark
           python ablation.py .artifacts/benchmark --output .artifacts/benchmark/ablation.json
+          python capture_replays.py .artifacts/benchmark --check
           python audit.py .artifacts/benchmark/golden .artifacts/benchmark/variant-int8
       - name: Clean example
         run: python verify.py examples/clean > clean-result.json
+      - name: Recorded Zephyr ARM evidence
+        run: |
+          python verify.py zephyr_case/arm-bundle > arm-result.json
+          cmp arm-result.json zephyr_case/arm-bundle/expected-report.json
       - name: Mixed-release example
         run: |
           set +e

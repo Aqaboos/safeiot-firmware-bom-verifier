@@ -1,0 +1,26 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "safeiot-zephyr-nrf52840dk-evidence",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2879eaf5d6aa5c7052a60956a367ed58dae5a6d1f4a7385fcbceabac54d8269e"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "fixture-runtime",
+      "version": "1.0.0",
+      "bom-ref": "urn:safeiot:fixture:runtime"
+    }
+  ]
+}

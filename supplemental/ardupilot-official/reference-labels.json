@@ -1,0 +1,42 @@
+{
+  "correct": {
+    "software.embedded_runtime_metadata": "unverifiable",
+    "crypto.certificate_fingerprint": "unverifiable",
+    "model.digest": "unverifiable",
+    "cross.model_runtime_metadata": "unverifiable",
+    "cross.model_signer": "unverifiable",
+    "software.firmware_binding": "verified",
+    "crypto.firmware_binding": "verified",
+    "model.firmware_binding": "verified"
+  },
+  "wrong-sbom": {
+    "software.embedded_runtime_metadata": "unverifiable",
+    "crypto.certificate_fingerprint": "unverifiable",
+    "model.digest": "unverifiable",
+    "cross.model_runtime_metadata": "unverifiable",
+    "cross.model_signer": "unverifiable",
+    "software.firmware_binding": "contradicted",
+    "crypto.firmware_binding": "verified",
+    "model.firmware_binding": "verified"
+  },
+  "wrong-cbom": {
+    "software.embedded_runtime_metadata": "unverifiable",
+    "crypto.certificate_fingerprint": "unverifiable",
+    "model.digest": "unverifiable",
+    "cross.model_runtime_metadata": "unverifiable",
+    "cross.model_signer": "unverifiable",
+    "software.firmware_binding": "verified",
+    "crypto.firmware_binding": "contradicted",
+    "model.firmware_binding": "verified"
+  },
+  "wrong-aibom": {
+    "software.embedded_runtime_metadata": "unverifiable",
+    "crypto.certificate_fingerprint": "unverifiable",
+    "model.digest": "unverifiable",
+    "cross.model_runtime_metadata": "unverifiable",
+    "cross.model_signer": "unverifiable",
+    "software.firmware_binding": "verified",
+    "crypto.firmware_binding": "verified",
+    "model.firmware_binding": "contradicted"
+  }
+}

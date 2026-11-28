@@ -1,0 +1,8 @@
+{
+  "board_id": 50,
+  "git_identity": "d9c5097c",
+  "decoded_bytes": 1559908,
+  "decoded_sha256": "f47b9e51a474b7da184dfa23846aa8b36bc842c7dec63e2c867e7bbf530845b6",
+  "alignment_padding_bytes": 12,
+  "equal_elf_file_bytes": 1559896
+}

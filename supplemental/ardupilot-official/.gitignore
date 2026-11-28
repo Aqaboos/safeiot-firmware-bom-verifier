@@ -1,0 +1,6 @@
+arducopter-heli.elf
+arducopter-heli.apj
+firmware-version.txt
+git-version.txt
+cases/
+__pycache__/

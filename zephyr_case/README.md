@@ -1,4 +1,4 @@
-# Optional ARM Zephyr case
+# ARM Zephyr case
 
 This app links a pinned upstream TFLite Micro sine model, a self-signed test certificate, a model signature, and synthetic runtime metadata into named, file-backed flash sections of a Zephyr nRF52840 ELF. The startup code reads these assets. It does not run inference, has not been run on a board, and provides no production signer assurance.
 
@@ -17,6 +17,6 @@ python verify.py zephyr_case/arm-bundle
 
 The build script creates a fixture in the west workspace, copies the app and assets into its `app` directory, then builds for `nrf52840dk/nrf52840`. If an `arm-none-eabi-gcc` executable is on PATH, the script selects the cross-compile toolchain. Otherwise, configure the Zephyr SDK in your environment before running it. An optional workspace-local `.venv` is activated when present.
 
-`check.sh` checks that ELF sections match the generated asset bytes and that four one-byte modifications are rejected. It then creates `zephyr_case/arm-bundle` for the main verifier. The local validated bundle passed eight checks and had firmware SHA-256 `2879eaf5d6aa5c7052a60956a367ed58dae5a6d1f4a7385fcbceabac54d8269e`. Another build can have a different ELF hash.
+`check.sh` checks that ELF sections match the generated asset bytes and that four one-byte modifications are rejected. It then creates `zephyr_case/arm-bundle` for the main verifier. The committed reference bundle contains the exact ELF and three BOMs used in the pitch, its byte-range extraction evidence, and the expected verifier report. The local validated bundle passed eight checks and had firmware SHA-256 `2879eaf5d6aa5c7052a60956a367ed58dae5a6d1f4a7385fcbceabac54d8269e`. CI checks the committed report byte for byte. Another build can have a different ELF hash and should be evaluated on its own output.
 
 The public example bundles at `examples/` offer a much smaller first run and do not require a Zephyr toolchain.

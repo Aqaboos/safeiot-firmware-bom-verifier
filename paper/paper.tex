@@ -57,7 +57,7 @@ This static contract is intentionally narrow. The firmware image is supplied by 
 \subsection{Fixture and ground truth}
 We compile a freestanding x86-64 ELF containing a small TensorFlow Lite Micro example model, a synthetic runtime marker, a test certificate, and a model signature. A second build changes the model, certificate, and embedded version. Both model inputs come from a fixed upstream revision and are checked against pinned SHA-256 values~\cite{tflm}. The signer comes from a public, deterministic test seed and is not a production credential.
 
-The benchmark defines 22 cases by applying explicit, independently labeled edits to one clean release, then adds a clean second release and two cross-release mix-ups. The 25 cases comprise 16 deliberate contradictions, four verified controls, and five cases where selected evidence is absent or insufficient. Ground-truth rule exceptions are stored separately from the comparison engine. Each case has three BOM files and one firmware image. All 75 BOM documents in this semantic benchmark pass schema validation. In the reproduced local run, the verifier's complete per-rule outputs matched the expected exception sets in all 25 cases.
+The benchmark defines 22 cases by applying explicit, predeclared edits to one clean release, then adds a clean second release and two cross-release mix-ups. The 25 cases comprise 16 deliberate contradictions, four verified controls, and five cases where selected evidence is absent or insufficient. Ground-truth rule exceptions are stored separately from the comparison engine. Each case has three BOM files and one firmware image. All 75 BOM documents in this semantic benchmark pass schema validation. In the reproduced local run, the verifier's complete per-rule outputs matched the expected exception sets in all 25 cases.
 
 \subsection{Baselines and cross-BOM ablation}
 We compare against official CycloneDX JSON-schema validation, which checks structure, and an independent SHA-256 comparison of each BOM subject to the firmware. The latter detects a BOM attached to a different binary but misses incorrect component declarations when all subject digests are rebound to the current firmware. To isolate reference checks from cryptographic verification, we also compare component-only checks with a stronger artifact-aware baseline. It separately verifies the packaged Ed25519 signature using checked model and certificate bytes, without reading either cross-BOM reference. This baseline shares the ELF extractor and cryptography library with the full verifier; it is a controlled ablation, not an independent parser.
@@ -79,7 +79,7 @@ Firmware digest only & 4/16 & 0/9 & 1/25 \\
 \end{tabular}
 \end{table}
 
-These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. On this host, the median measured \texttt{verify()} time over 25 cases was 28.3\,ms (maximum 51.7\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
+These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. In the archived local run, the median \texttt{verify()} time over 25 cases was 14.7\,ms (maximum 32.7\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
 
 One cross-release case attaches a stale AI-BOM from the first build to the second. The model BOM's firmware binding and model digest contradict the second artifact. In the harder case, all three old subject digests are changed to the second firmware digest. The digest-only baseline accepts those subjects, while the verifier still reports disagreements in embedded software metadata, certificate fingerprint, and model bytes.
 
@@ -108,7 +108,9 @@ The mixed-release case also illustrates why the full verifier may abstain on an 
 \subsection{ARM firmware smoke case}
 A separate Zephyr nRF52840 build links four named, loadable asset sections into an ARM ELF: model, certificate, signature, and runtime metadata. The current bundle passes eight supported checks. Automated tests also alter one byte in each of four asset paths while rebinding whole-firmware hashes. The inspected application reads these assets and has no inference engine. Physical-board execution remains untested. The certificate and runtime identity are synthetic. This is an embedded-build and artifact-extraction check, not device-level behavioral validation.
 
-Separately from the benchmark, we built and ran the unmodified upstream Zephyr TensorFlow Lite Micro Hello World source on its native simulator. Ten predictions were printed after successful model invocation; its 2,488-byte model symbol matched pinned upstream source. With three authored BOMs bound to the unchanged ELF, the main verifier's named-symbol fallback verified the matching model digest but returned \emph{unverifiable} overall because runtime, certificate, and signer evidence was absent. Changing only the declared model digest produced \emph{contradicted}. These cases are not counted in the 25-case benchmark or ARM checks; they are neither physical-device evidence nor publisher assurance.
+We also ran the unmodified upstream Zephyr TensorFlow Lite Micro Hello World sample on the native simulator. It printed ten predictions and its 2,488-byte model symbol matched the pinned source. With three locally authored BOMs bound to the unchanged ELF, the verifier's named-symbol fallback verified the model digest. The bundle remained \emph{unverifiable} without runtime, certificate, and signer evidence. Changing only the declared model digest produced \emph{contradicted}. This separate experiment provides simulator and artifact evidence.
+
+In a separate trial, we independently matched the official ArduPilot 4.7.3 CUAVv5-heli APJ flash bytes against the ARM ELF load bytes~\cite{ardupilot}. Each of four local BOM controls verified all three subject bindings or exposed one deliberately wrong digest, with five component and linkage abstentions per control. The trial had no vendor BOMs, component ground truth, or deployed-device evidence (\path{supplemental/ardupilot-official/README.md}).
 
 \section{Pipeline use}
 The verifier exits with distinct codes for verified, contradicted, invalid input or operational error, and unverifiable. CI can retain the JSON report and block release on contradictions while routing unverifiable claims for review. Manufacturers can attach reports to releases; auditors can inspect the exact firmware bytes supporting each rule. Adding a new device requires an extractor for its artifact format and explicit evidence rules. Neither unsupported input nor a missing claim should silently become verified.
@@ -129,10 +131,6 @@ The implementation, cases, and elementary baselines are plain Python scripts wit
 \section{Conclusion}
 The profile verifies selected relationships in observable firmware. Component comparisons exposed contradictions missed by schema and digest checks. On the same frozen inputs, packaged-signature verification added one detection and cross-BOM reference comparisons added two. Each claim outcome can be traced to the evidence available in the artifact. Broader format support and independent device evaluation remain necessary before deployment claims.
 
-\begin{thebibliography}{4}
-\bibitem{cyclonedx} OWASP CycloneDX. \emph{CycloneDX Bill of Materials Specification, version 1.7 (ECMA-424)}. 2025. \url{https://github.com/CycloneDX/specification}.
-\bibitem{safeiot} SafeIoT Center. \emph{Track 2: Verification in IoT Supply-Chain, SBOM, CBOM, and AI-BOM}. 2026. \url{https://safe-iot.com/#hackathon}.
-\bibitem{tflm} TensorFlow Lite Micro. \emph{Hello World example models}, revision 8efacb0. \url{https://github.com/tensorflow/tflite-micro/tree/8efacb0447638d7a29bae947526d27535a4bd1e2/tensorflow/lite/micro/examples/hello_world/models}.
-\bibitem{zephyr} Zephyr Project. \emph{Software bill of materials: west spdx}. \url{https://docs.zephyrproject.org/latest/develop/west/zephyr-cmds.html}.
-\end{thebibliography}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
 \end{document}

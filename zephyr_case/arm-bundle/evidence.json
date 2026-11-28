@@ -1,0 +1,41 @@
+{
+  "architecture": "ARM ELF32",
+  "zephyr_startup_symbol": "z_cstart",
+  "firmware_sha256": "2879eaf5d6aa5c7052a60956a367ed58dae5a6d1f4a7385fcbceabac54d8269e",
+  "sections": {
+    "model": {
+      "section": ".safebom.model",
+      "offset": 20920,
+      "bytes": 3164,
+      "address": "0x50b8",
+      "sha256": "ee939863195ca37ce063b18e14fb82aa0d98db6596ba41095757f6b560da1070"
+    },
+    "cert": {
+      "section": ".safebom.cert",
+      "offset": 24084,
+      "bytes": 274,
+      "address": "0x5d14",
+      "sha256": "ee5ec9473295a8df4f04eb3879f210e9fff44db652c07bae904a34c3ab2cf606"
+    },
+    "signature": {
+      "section": ".safebom.signature",
+      "offset": 24358,
+      "bytes": 64,
+      "address": "0x5e26",
+      "sha256": "0b4d7d888fc29b068e9fcc1d4e878935ca251c7bfa6ca34be0476f6ea85cb91b"
+    },
+    "runtime": {
+      "section": ".safebom.runtime",
+      "offset": 24422,
+      "bytes": 45,
+      "address": "0x5e66",
+      "sha256": "9e52ff3da0f7787326765262673793207b7110e4c68308f8b561b821c1602ab2"
+    }
+  },
+  "ed25519_signature": "verified",
+  "synthetic_runtime": {
+    "name": "fixture-runtime",
+    "version": "1.0.0"
+  },
+  "certificate_subject": "CN=SafeIoT float synthetic fixture signer"
+}

@@ -1,5 +1,3 @@
 .artifacts/
 .venv/
 __pycache__/
-zephyr_case/arm-bundle/
-zephyr_case/evidence.json
