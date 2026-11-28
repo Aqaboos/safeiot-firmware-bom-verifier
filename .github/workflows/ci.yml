@@ -28,6 +28,14 @@ jobs:
         run: python verify.py examples/clean > clean-result.json
       - name: Gate a release candidate
         run: python pipeline/gate.py examples/clean > safeiot-gate.json
+      - name: Stage-layout pipeline handoff
+        run: |
+          set +e
+          python -B pipeline_harness/safeiot_bom_verifier/run.py examples/mixed-release > handoff-result.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          python -c 'import json; a=json.load(open("handoff-result.json")); b=json.load(open("4_analysis_output/safeiot_bom_verifier/mixed-release-decision.json")); assert a == b'
       - name: Upload release gate decision
         if: always()
         uses: actions/upload-artifact@v4

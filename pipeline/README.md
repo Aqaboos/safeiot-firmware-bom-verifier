@@ -1,6 +1,6 @@
 # Use SafeIoT as a release gate
 
-This standalone adapter runs from a SafeIoT checkout. A contribution to the organizer's shared pipeline would place its runnable entry point under `pipeline_harness/<tool-name>/` and document the input bundle, verifier invocation, and JSON decision in `1_analysis_object`, `3_security_analysis`, and `4_analysis_output`, respectively.
+This standalone adapter runs from a SafeIoT checkout. The [SafeIoT BOM verifier harness](../pipeline_harness/safeiot_bom_verifier/README.md) uses the same gate and documents its stages.
 
 Run the gate after building the firmware and exporting the three BOMs. Pass the directory containing `firmware.elf`, `sbom.cdx.json`, `cbom.cdx.json`, and `aibom.cdx.json`.
 

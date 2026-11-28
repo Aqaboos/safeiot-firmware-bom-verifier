@@ -41,7 +41,7 @@ Three supplemental [publisher-artifact trials](supplemental/akiraos-official/REA
 
 The demo writes firmware.elf, provenance.json and three example BOM declarations to the output directory. The last command should exit with status 1 and report three artifact-level contradictions. The SHA-256 of the current firmware still matches all three file declarations in that example.
 
-Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid input or an operational error, and 3 for unverifiable. The [release pipeline gate](pipeline/README.md) wraps these outcomes in a JSON decision that CI can retain for every run. The verifier reads regular files and never executes the ELF.
+Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid input or an operational error, and 3 for unverifiable. The [release pipeline gate](pipeline/README.md) wraps these outcomes in a JSON decision that CI can retain for every run. A [stage-layout harness](pipeline_harness/safeiot_bom_verifier/README.md) runs the gate from this checkout and includes a recorded blocked-release decision. The verifier reads regular files and never executes the ELF.
 
 ## Supported evidence
 

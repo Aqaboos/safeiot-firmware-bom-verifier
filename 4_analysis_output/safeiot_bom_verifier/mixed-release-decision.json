@@ -1,0 +1,156 @@
+{
+  "status": "contradicted",
+  "release_allowed": false,
+  "verifier_exit_code": 1,
+  "verifier_report": {
+    "status": "contradicted",
+    "firmware_sha256": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+    "checks": [
+      {
+        "rule": "software.firmware_binding",
+        "status": "verified",
+        "claim": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "observed": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "evidence": {
+          "file": "firmware.elf",
+          "offset": 0,
+          "length": 12784,
+          "sha256": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d"
+        },
+        "declaration": "sbom.cdx.json"
+      },
+      {
+        "rule": "crypto.firmware_binding",
+        "status": "verified",
+        "claim": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "observed": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "evidence": {
+          "file": "firmware.elf",
+          "offset": 0,
+          "length": 12784,
+          "sha256": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d"
+        },
+        "declaration": "cbom.cdx.json"
+      },
+      {
+        "rule": "model.firmware_binding",
+        "status": "verified",
+        "claim": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "observed": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d",
+        "evidence": {
+          "file": "firmware.elf",
+          "offset": 0,
+          "length": 12784,
+          "sha256": "36dbc1dcd2427c7f731c94b00103f2acb7973026c4afe8182253c2b27010135d"
+        },
+        "declaration": "aibom.cdx.json"
+      },
+      {
+        "rule": "software.embedded_runtime_metadata",
+        "status": "contradicted",
+        "claim": [
+          "fixture-runtime",
+          "1.0.0"
+        ],
+        "observed": [
+          "fixture-runtime",
+          "2.1.0"
+        ],
+        "evidence": {
+          "file": "firmware.elf",
+          "section": ".safebom.runtime",
+          "offset": 8192,
+          "length": 45,
+          "sha256": "d99a597342ecfa0bf0a27c9bb583aeec06fc3e16c80573e07d4837ccefb3148b"
+        },
+        "declaration": "sbom.cdx.json"
+      },
+      {
+        "rule": "crypto.certificate_fingerprint",
+        "status": "contradicted",
+        "claim": "ee5ec9473295a8df4f04eb3879f210e9fff44db652c07bae904a34c3ab2cf606",
+        "observed": "aca6d2c82ae8813f4a1d48f178b45bbf34b5f3991651011b9ec61c11dd5154d2",
+        "evidence": {
+          "file": "firmware.elf",
+          "section": ".safebom.cert",
+          "offset": 10941,
+          "length": 272,
+          "sha256": "aca6d2c82ae8813f4a1d48f178b45bbf34b5f3991651011b9ec61c11dd5154d2"
+        },
+        "declaration": "cbom.cdx.json"
+      },
+      {
+        "rule": "model.digest",
+        "status": "contradicted",
+        "claim": "ee939863195ca37ce063b18e14fb82aa0d98db6596ba41095757f6b560da1070",
+        "observed": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202",
+        "evidence": {
+          "file": "firmware.elf",
+          "section": ".safebom.model",
+          "offset": 8237,
+          "length": 2704,
+          "sha256": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202"
+        },
+        "declaration": "aibom.cdx.json"
+      },
+      {
+        "rule": "cross.model_runtime_metadata",
+        "status": "unverifiable",
+        "claim": "urn:safeiot:fixture:runtime",
+        "observed": null,
+        "evidence": {
+          "model": {
+            "file": "firmware.elf",
+            "section": ".safebom.model",
+            "offset": 8237,
+            "length": 2704,
+            "sha256": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202"
+          },
+          "runtime": {
+            "file": "firmware.elf",
+            "section": ".safebom.runtime",
+            "offset": 8192,
+            "length": 45,
+            "sha256": "d99a597342ecfa0bf0a27c9bb583aeec06fc3e16c80573e07d4837ccefb3148b"
+          },
+          "software_bom": "sbom.cdx.json",
+          "model_bom": "aibom.cdx.json"
+        },
+        "declaration": "aibom.cdx.json"
+      },
+      {
+        "rule": "cross.model_signer",
+        "status": "unverifiable",
+        "claim": "urn:safeiot:fixture:certificate",
+        "observed": null,
+        "evidence": {
+          "model": {
+            "file": "firmware.elf",
+            "section": ".safebom.model",
+            "offset": 8237,
+            "length": 2704,
+            "sha256": "505ee4fae7fa46ab67bea4c08b4969eb3eb8b9114c50595ec4a29d9a27993202"
+          },
+          "certificate": {
+            "file": "firmware.elf",
+            "section": ".safebom.cert",
+            "offset": 10941,
+            "length": 272,
+            "sha256": "aca6d2c82ae8813f4a1d48f178b45bbf34b5f3991651011b9ec61c11dd5154d2"
+          },
+          "signature": {
+            "file": "firmware.elf",
+            "section": ".safebom.signature",
+            "offset": 11213,
+            "length": 64,
+            "sha256": "eca1aa5b1ebaf0041db106109ac86f2d9db3d1a78ec510d67d2e4eef87e9b6bc"
+          },
+          "crypto_bom": "cbom.cdx.json",
+          "model_bom": "aibom.cdx.json"
+        },
+        "declaration": "aibom.cdx.json"
+      }
+    ]
+  },
+  "diagnostic": null
+}
