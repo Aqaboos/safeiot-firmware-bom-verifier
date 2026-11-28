@@ -97,7 +97,7 @@ class ModelClaimTest(unittest.TestCase):
                      if segment["p_type"] == "PT_NOTE")
         extra_offset = self.elf["e_phoff"] + extra * self.elf["e_phentsize"]
         data = self.changed_elf(extra_offset, "<IIQQQQQQ",
-                                1, 4, 0, self.model["st_value"], 0, 0, 1, 1)
+                                1, 4, self.model["st_value"] % 4096, self.model["st_value"], 0, 0, 1, 1)
         with self.assertRaisesRegex(ValueError, "one overlapping PT_LOAD"):
             locate_model(data)
 

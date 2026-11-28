@@ -1,4 +1,4 @@
-"""Measure the contribution of the two cross-BOM rules on a built benchmark."""
+"""Compare component, packaged-signature, and cross-BOM checks on one benchmark."""
 
 import argparse
 import hashlib
@@ -6,7 +6,11 @@ import json
 from pathlib import Path
 from types import ModuleType
 
-from verify import verify
+from cryptography import x509
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+from verify import CERT_SECTION, MODEL_SECTION, SIGNATURE_SECTION, elf_sections, verify
 
 
 CROSS = {"cross.model_runtime_metadata", "cross.model_signer"}
@@ -19,6 +23,11 @@ EXPECTED_MISSES = {
     "20-bad-signature-evidence",
 }
 PRIORITY = ("contradicted", "unverifiable", "verified")
+SIGNATURE_RULE = "artifact.packaged_signature"
+SIGNATURE_INPUTS = {
+    "crypto.firmware_binding", "model.firmware_binding",
+    "crypto.certificate_fingerprint", "model.digest",
+}
 
 
 def status(checks):
@@ -46,6 +55,27 @@ def component_verifier():
     baseline.__file__ = str(source_path)
     exec(compile(source[:start] + source[end:], str(source_path), "exec"), baseline.__dict__)
     return baseline.verify, hashlib.sha256(source_bytes).hexdigest()
+
+
+def packaged_signature(firmware, component_checks):
+    """Check the model signature without reading either cross-BOM reference."""
+    verified = {check["rule"] for check in component_checks if check["status"] == "verified"}
+    if not SIGNATURE_INPUTS <= verified:
+        return "unverifiable"
+    sections = elf_sections(firmware)
+    if not {CERT_SECTION, MODEL_SECTION, SIGNATURE_SECTION} <= sections.keys():
+        return "unverifiable"
+    try:
+        key = x509.load_der_x509_certificate(sections[CERT_SECTION][1]).public_key()
+    except ValueError:
+        return "unverifiable"
+    if not isinstance(key, Ed25519PublicKey):
+        return "unverifiable"
+    try:
+        key.verify(sections[SIGNATURE_SECTION][1], sections[MODEL_SECTION][1])
+    except InvalidSignature:
+        return "contradicted"
+    return "verified"
 
 
 def summarize(rows, key):
@@ -86,24 +116,39 @@ def run(benchmark):
                       if item["status"] != "verified"}
         if exceptions != expected["expected_exceptions"]:
             raise AssertionError(f"ground-truth rule mismatch: {name}")
+        signature = packaged_signature((bundle / "firmware.elf").read_bytes(), only["checks"])
+        artifact_checks = [*only["checks"], {"rule": SIGNATURE_RULE, "status": signature}]
         rows.append({"case": name, "ground_truth": expected["ground_truth"],
                      "full": full["status"], "component_only": only["status"],
+                     "artifact_aware": status(artifact_checks), "packaged_signature": signature,
                      "full_exceptions": exceptions,
                      "component_only_exceptions": {
                          item["rule"]: item["status"] for item in only["checks"]
+                         if item["status"] != "verified"},
+                     "artifact_aware_exceptions": {
+                         item["rule"]: item["status"] for item in artifact_checks
                          if item["status"] != "verified"}})
     misses = {row["case"] for row in rows if row["ground_truth"] == "contradicted"
               and row["component_only"] != "contradicted"}
     full_metrics = summarize(rows, "full")
     component_metrics = summarize(rows, "component_only")
+    artifact_metrics = summarize(rows, "artifact_aware")
+    artifact_misses = {row["case"] for row in rows if row["ground_truth"] == "contradicted"
+                       and row["artifact_aware"] != "contradicted"}
     if (len(rows) != 25 or misses != EXPECTED_MISSES
             or (full_metrics["contradictions_detected"], full_metrics["false_alarms"],
                 full_metrics["abstentions"]) != (16, 0, 5)
             or (component_metrics["contradictions_detected"], component_metrics["false_alarms"],
                 component_metrics["abstentions"]) != (13, 0, 3)):
         raise AssertionError("published ablation result changed; inspect case-level output")
+    if (artifact_misses != EXPECTED_MISSES - {"20-bad-signature-evidence"}
+            or (artifact_metrics["contradictions_detected"], artifact_metrics["false_alarms"],
+                artifact_metrics["abstentions"]) != (14, 0, 4)):
+        raise AssertionError("unexpected artifact-aware result; inspect case-level output")
     return {"source_sha256": source_hash, "full": full_metrics,
-            "component_only": component_metrics, "misses": sorted(misses), "cases": rows}
+            "component_only": component_metrics, "misses": sorted(misses),
+            "artifact_aware": artifact_metrics, "artifact_aware_misses": sorted(artifact_misses),
+            "cases": rows}
 
 
 def main():
@@ -117,7 +162,8 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(data, encoding="utf-8")
     print(json.dumps({key: result[key] for key in
-                      ("source_sha256", "full", "component_only", "misses")}, indent=2))
+                      ("source_sha256", "full", "component_only", "artifact_aware",
+                       "misses", "artifact_aware_misses")}, indent=2))
 
 
 if __name__ == "__main__":

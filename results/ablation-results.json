@@ -1,5 +1,5 @@
 {
-  "source_sha256": "2d8748aeb7f5a462dd433aa027923465ae51d75a9b825748c9590e2079b77251",
+  "source_sha256": "b30ab6a829521d99313d8f8774fb1c7473d03792c4e096055be8fd4fde3817cc",
   "full": {
     "contradictions_detected": 16,
     "contradictions_total": 16,
@@ -21,41 +21,67 @@
     "15-wrong-signer-reference",
     "20-bad-signature-evidence"
   ],
+  "artifact_aware": {
+    "contradictions_detected": 14,
+    "contradictions_total": 16,
+    "false_alarms": 0,
+    "noncontradictions_total": 9,
+    "abstentions": 4,
+    "verified": 7
+  },
+  "artifact_aware_misses": [
+    "14-wrong-runtime-reference",
+    "15-wrong-signer-reference"
+  ],
   "cases": [
     {
       "case": "01-clean",
       "ground_truth": "verified",
       "full": "verified",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {},
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "02-clean-upper-digest",
       "ground_truth": "verified",
       "full": "verified",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {},
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "03-clean-renamed-runtime-ref",
       "ground_truth": "verified",
       "full": "verified",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {},
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "04-software-wrong-subject",
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "software.firmware_binding": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
       },
       "component_only_exceptions": {
+        "software.firmware_binding": "contradicted"
+      },
+      "artifact_aware_exceptions": {
         "software.firmware_binding": "contradicted"
       }
     },
@@ -64,12 +90,18 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "crypto.firmware_binding": "contradicted",
         "cross.model_signer": "unverifiable"
       },
       "component_only_exceptions": {
         "crypto.firmware_binding": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "crypto.firmware_binding": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -77,6 +109,8 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "model.firmware_binding": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -84,6 +118,10 @@
       },
       "component_only_exceptions": {
         "model.firmware_binding": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "model.firmware_binding": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -91,11 +129,16 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
       },
       "component_only_exceptions": {
+        "software.embedded_runtime_metadata": "contradicted"
+      },
+      "artifact_aware_exceptions": {
         "software.embedded_runtime_metadata": "contradicted"
       }
     },
@@ -104,11 +147,16 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
       },
       "component_only_exceptions": {
+        "software.embedded_runtime_metadata": "contradicted"
+      },
+      "artifact_aware_exceptions": {
         "software.embedded_runtime_metadata": "contradicted"
       }
     },
@@ -117,11 +165,16 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
       },
       "component_only_exceptions": {
+        "software.embedded_runtime_metadata": "contradicted"
+      },
+      "artifact_aware_exceptions": {
         "software.embedded_runtime_metadata": "contradicted"
       }
     },
@@ -130,12 +183,18 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "crypto.certificate_fingerprint": "contradicted",
         "cross.model_signer": "unverifiable"
       },
       "component_only_exceptions": {
         "crypto.certificate_fingerprint": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "crypto.certificate_fingerprint": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -143,12 +202,18 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "crypto.certificate_fingerprint": "contradicted",
         "cross.model_signer": "unverifiable"
       },
       "component_only_exceptions": {
         "crypto.certificate_fingerprint": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "crypto.certificate_fingerprint": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -156,6 +221,8 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "model.digest": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -163,6 +230,10 @@
       },
       "component_only_exceptions": {
         "model.digest": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "model.digest": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -170,6 +241,8 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "model.digest": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -177,6 +250,10 @@
       },
       "component_only_exceptions": {
         "model.digest": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "model.digest": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -184,42 +261,57 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "cross.model_runtime_metadata": "contradicted"
       },
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "15-wrong-signer-reference",
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "cross.model_signer": "contradicted"
       },
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "16-missing-runtime-reference",
       "ground_truth": "unverifiable",
       "full": "unverifiable",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "cross.model_runtime_metadata": "unverifiable"
       },
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "17-missing-certificate-digest",
       "ground_truth": "unverifiable",
       "full": "unverifiable",
       "component_only": "unverifiable",
+      "artifact_aware": "unverifiable",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "crypto.certificate_fingerprint": "unverifiable",
         "cross.model_signer": "unverifiable"
       },
       "component_only_exceptions": {
         "crypto.certificate_fingerprint": "unverifiable"
+      },
+      "artifact_aware_exceptions": {
+        "crypto.certificate_fingerprint": "unverifiable",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -227,6 +319,8 @@
       "ground_truth": "unverifiable",
       "full": "unverifiable",
       "component_only": "unverifiable",
+      "artifact_aware": "unverifiable",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "model.firmware_binding": "unverifiable",
         "cross.model_runtime_metadata": "unverifiable",
@@ -234,6 +328,10 @@
       },
       "component_only_exceptions": {
         "model.firmware_binding": "unverifiable"
+      },
+      "artifact_aware_exceptions": {
+        "model.firmware_binding": "unverifiable",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -241,31 +339,46 @@
       "ground_truth": "unverifiable",
       "full": "unverifiable",
       "component_only": "verified",
+      "artifact_aware": "unverifiable",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "cross.model_signer": "unverifiable"
       },
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {
+        "artifact.packaged_signature": "unverifiable"
+      }
     },
     {
       "case": "20-bad-signature-evidence",
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "verified",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "contradicted",
       "full_exceptions": {
         "cross.model_signer": "contradicted"
       },
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {
+        "artifact.packaged_signature": "contradicted"
+      }
     },
     {
       "case": "21-missing-runtime-evidence",
       "ground_truth": "unverifiable",
       "full": "unverifiable",
       "component_only": "unverifiable",
+      "artifact_aware": "unverifiable",
+      "packaged_signature": "verified",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "unverifiable",
         "cross.model_runtime_metadata": "unverifiable"
       },
       "component_only_exceptions": {
+        "software.embedded_runtime_metadata": "unverifiable"
+      },
+      "artifact_aware_exceptions": {
         "software.embedded_runtime_metadata": "unverifiable"
       }
     },
@@ -274,6 +387,8 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",
@@ -285,6 +400,12 @@
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",
         "model.digest": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "software.embedded_runtime_metadata": "contradicted",
+        "crypto.certificate_fingerprint": "contradicted",
+        "model.digest": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -292,14 +413,19 @@
       "ground_truth": "verified",
       "full": "verified",
       "component_only": "verified",
+      "artifact_aware": "verified",
+      "packaged_signature": "verified",
       "full_exceptions": {},
-      "component_only_exceptions": {}
+      "component_only_exceptions": {},
+      "artifact_aware_exceptions": {}
     },
     {
       "case": "23-stale-aibom-from-other-build",
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "model.firmware_binding": "contradicted",
         "model.digest": "contradicted",
@@ -309,6 +435,11 @@
       "component_only_exceptions": {
         "model.firmware_binding": "contradicted",
         "model.digest": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "model.firmware_binding": "contradicted",
+        "model.digest": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     },
     {
@@ -316,6 +447,8 @@
       "ground_truth": "contradicted",
       "full": "contradicted",
       "component_only": "contradicted",
+      "artifact_aware": "contradicted",
+      "packaged_signature": "unverifiable",
       "full_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",
@@ -327,6 +460,12 @@
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",
         "model.digest": "contradicted"
+      },
+      "artifact_aware_exceptions": {
+        "software.embedded_runtime_metadata": "contradicted",
+        "crypto.certificate_fingerprint": "contradicted",
+        "model.digest": "contradicted",
+        "artifact.packaged_signature": "unverifiable"
       }
     }
   ]

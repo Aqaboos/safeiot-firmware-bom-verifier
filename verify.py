@@ -10,6 +10,8 @@ from cryptography import x509
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from elftools.common.exceptions import ELFError
+from native_model import MAX_ADDRESS, PAGE_SIZE, locate_model, page_interval
 from schema import check_schema
 
 
@@ -31,7 +33,8 @@ def elf_sections(data):
     """Return names and byte ranges for supported, allocated ELF sections."""
     if len(data) < 16 or data[:4] != b"\x7fELF" or data[5:7] != b"\x01\x01":
         return {}
-    if data[4] == 2:
+    x86_64 = data[4] == 2
+    if x86_64:
         header = struct.Struct("<16sHHIQQQIHHHHHH")
         entry = struct.Struct("<IIQQQQIIQQ")
         segment = struct.Struct("<IIQQQQQQ")
@@ -58,7 +61,7 @@ def elf_sections(data):
     loaded = []
     for index in range(program_count):
         values = segment.unpack_from(data, program_offset + index * program_entry_size)
-        if data[4] == 2:
+        if x86_64:
             kind, _, start, address, _, file_size, memory_size, _ = values
         else:
             kind, start, address, _, file_size, memory_size, _, _ = values
@@ -66,7 +69,12 @@ def elf_sections(data):
             continue
         if start + file_size > len(data) or memory_size < file_size:
             return {}
+        if x86_64 and (start % PAGE_SIZE != address % PAGE_SIZE
+                       or address + memory_size > MAX_ADDRESS):
+            return {}
         loaded.append((start, address, file_size, memory_size))
+    if x86_64:
+        page_loads = [(item, *page_interval(item[1], item[3])) for item in loaded]
     sections = [entry.unpack_from(data, offset + index * size) for index in range(count)]
     if sections[names_index][1] != 3:  # SHT_STRTAB
         return {}
@@ -82,8 +90,15 @@ def elf_sections(data):
         # A section's on-disk bytes are evidence only when exactly one PT_LOAD
         # maps them to the claimed address. Overlapping load ranges can replace
         # those bytes (including with zero-filled memory), so abstain.
-        overlaps = [item for item in loaded
-                    if address < item[1] + item[3] and item[1] < address + length]
+        if x86_64:
+            if address + length > MAX_ADDRESS:
+                continue
+            first_page, end_page = page_interval(address, length)
+            overlaps = [item for item, page_start, page_end in page_loads
+                        if page_start < page_end and first_page < page_end and page_start < end_page]
+        else:
+            overlaps = [item for item in loaded
+                        if address < item[1] + item[3] and item[1] < address + length]
         if len(overlaps) != 1:
             continue
         begin, base, file_size, _ = overlaps[0]
@@ -98,6 +113,17 @@ def elf_sections(data):
             duplicates.add(name)
         result[name] = (start, data[start:start + length])
     return {name: value for name, value in result.items() if name not in duplicates}
+
+
+def native_model_evidence(firmware):
+    try:
+        model = locate_model(firmware)
+    except (ELFError, ValueError, IndexError, KeyError, TypeError, AttributeError,
+            RecursionError, struct.error):
+        return None
+    return {"file": "firmware.elf", "section": model["section"], "symbol": model["symbol"],
+            "offset": model["file_offset"], "length": model["size"],
+            "sha256": model["observed_sha256"]}
 
 
 def declared_hash(component):
@@ -204,6 +230,8 @@ def verify(bundle):
 
     model_claim = claim("model")
     model_evidence = section_evidence(MODEL_SECTION)
+    if model_claim and model_evidence is None:
+        model_evidence = native_model_evidence(firmware)
     model_hash = model_evidence["sha256"] if model_evidence else None
     model_status = compare("model.digest", declared_hash(model_claim), model_hash, model_evidence,
                            requires_claim=bool(model_claim))
@@ -212,7 +240,7 @@ def verify(bundle):
     runtime_evidence = {"model": model_evidence, "runtime": section_evidence(RUNTIME_SECTION),
                         "software_bom": FILES["software"], "model_bom": FILES["model"]}
     runtime_inputs = (binding["software"], binding["model"], runtime_status, model_status)
-    if any(status != "verified" for status in runtime_inputs):
+    if MODEL_SECTION not in sections or any(status != "verified" for status in runtime_inputs):
         record("cross.model_runtime_metadata", "unverifiable", declared_runtime_ref, None, runtime_evidence)
     else:
         compare("cross.model_runtime_metadata", declared_runtime_ref,
@@ -224,7 +252,7 @@ def verify(bundle):
                        "crypto_bom": FILES["crypto"], "model_bom": FILES["model"]}
     signer_inputs = (binding["crypto"], binding["model"], crypto_status, model_status)
     signer_key = certificate.public_key() if certificate else None
-    if (any(status != "verified" for status in signer_inputs)
+    if (MODEL_SECTION not in sections or any(status != "verified" for status in signer_inputs)
             or SIGNATURE_SECTION not in sections or not isinstance(signer_key, Ed25519PublicKey)):
         record("cross.model_signer", "unverifiable", signer_ref, None, signer_evidence)
     else:

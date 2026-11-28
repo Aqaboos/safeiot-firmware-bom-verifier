@@ -20,7 +20,7 @@ The ELF’s `g_model` symbol identifies 2,488 bytes at file offset 70,280 in `.r
 
 In a negative check, flipping one bit with XOR `0x01` at zero-based file offset 70,344 in a copy of the ELF caused `check_elf.py` to reject the copy at the upstream byte comparison. To repeat the check, pass the changed copy and the same upstream `src/model.cpp` to `check_elf.py`.
 
-The main SafeIoT verifier requires a dedicated `.safebom.model` section. The upstream sample places its model within shared `.rodata`. The main verifier can identify that enclosing section, but its model rule cannot verify this artifact. This supplemental check verifies the symbol’s byte range using upstream source. The case has no release signer or SafeIoT descriptors.
+The main SafeIoT verifier uses a dedicated `.safebom.model` section for the full cross-BOM checks. The upstream sample instead places its model within shared `.rodata`. The main verifier's [named-symbol fallback](../../docs/NATIVE_ZEPHYR.md) can check that model digest, while the overall bundle remains unverifiable without runtime, certificate, and signer evidence. This supplemental source check separately compares the symbol's bytes with pinned upstream source. The case has no release signer or SafeIoT descriptors.
 
 An optional [single-claim AI-BOM adapter](MODEL_CHECK.md) compares a CycloneDX model declaration with the same unmodified executable. It accepts the matching declaration and rejects a one-character model hash change while the firmware bytes stay fixed. This is separate from the main three-BOM verifier and provides no signer or publisher assurance.
 
