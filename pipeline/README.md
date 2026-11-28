@@ -17,8 +17,10 @@ Use the exit code to control the next release step and retain `safeiot-gate.json
 | `1` | `contradicted` | At least one check contradicted a declaration. Review the affected rules and reported evidence. |
 | `2` | `invalid_input` | The verifier rejected the bundle or reported an operational error. Inspect `diagnostic`. |
 | `3` | `unverifiable` | The verifier abstained because available evidence did not support all checks. |
-| `4` | `pipeline_error` | The verifier could not start or returned an unexpected result. Inspect `diagnostic`. |
+| `4` | `pipeline_error` | The verifier could not start, exceeded its 120-second time limit, or returned an unexpected result. Inspect `diagnostic`. |
 
-The JSON also includes `release_allowed`, `verifier_exit_code`, and the parsed verifier report in `verifier_report` when available. The report preserves each check's claim, outcome, and evidence. When the verifier rejects the bundle, `verifier_report` is `null` and `diagnostic` contains its error message.
+The gate requires a well-formed report with exactly one check for each of the eight supported rules. It derives the aggregate status from the checks, with `contradicted` taking precedence over `unverifiable`, and requires it to agree with the report status and verifier exit code. A profile change requires a corresponding gate update.
 
-`python -m unittest pipeline.test_gate -v` exercises all four verifier outcomes using the bundled examples, an absent bundle, and the matching Zephyr native case. It also checks that an inconsistent verifier response blocks the release.
+The JSON also includes `release_allowed`, `verifier_exit_code`, and the accepted verifier report in `verifier_report`. The report preserves each check's claim, outcome, and evidence. An invalid input or pipeline error leaves `verifier_report` as `null` and includes a diagnostic.
+
+`python -m unittest pipeline.test_gate -v` exercises all four verifier outcomes using the bundled examples, an absent bundle, and the matching Zephyr native case. It also checks that incomplete, duplicate, malformed, and inconsistent reports block the release.

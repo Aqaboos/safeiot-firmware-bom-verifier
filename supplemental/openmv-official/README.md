@@ -33,4 +33,6 @@ python -m pip install -r ../../requirements.txt
 python test_replay.py $inputs
 ~~~
 
+Routine CI uses the bundled Zephyr ARM ELF for an offline report regression. The test renames the model section in a temporary copy to trigger the same fallback as the OpenMV fixture-swap control, then compares the full `model.digest` record with the stored OpenMV result. Run `python test_replay.py --offline-abstention` to repeat this check. The full publisher replay above also checks the firmware archive and ROMFS. It requires roughly 80 MiB of downloads, primarily the publisher archive.
+
 OpenMV describes mixed terms across its firmware source. Most code is MIT-licensed, with GPL segments, other third-party terms, and proprietary non-commercial code. The individual model's license was not independently established. Fetch the archive and model directly from the publisher and keep those binaries out of submission artifacts. [OpenMV licensing notes](https://github.com/openmv/openmv/blob/2c24e0b7812cab1f22ed4fc0c68c67fcea6cecb0/README.md#licensing)

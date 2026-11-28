@@ -21,6 +21,7 @@ RUNTIME_SECTION = ".safebom.runtime"
 MODEL_SECTION = ".safebom.model"
 CERT_SECTION = ".safebom.cert"
 SIGNATURE_SECTION = ".safebom.signature"
+CONTROLLED_SECTIONS = (RUNTIME_SECTION, MODEL_SECTION, CERT_SECTION, SIGNATURE_SECTION)
 RUNTIME_REF = "safeiot:runtime:ref"
 SIGNER_REF = "safeiot:signer:ref"
 
@@ -29,8 +30,8 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def elf_sections(data):
-    """Return names and byte ranges for supported, allocated ELF sections."""
+def elf_sections(data, *, section_names=None):
+    """Return allocated ELF section evidence, optionally for specific names."""
     if len(data) < 16 or data[:4] != b"\x7fELF" or data[5:7] != b"\x01\x01":
         return {}
     x86_64 = data[4] == 2
@@ -48,9 +49,10 @@ def elf_sections(data):
         return {}
     if len(data) < header.size:
         return {}
-    (_, elf_type, machine, _, _, program_offset, offset, _, header_size,
+    (_, elf_type, machine, elf_version, _, program_offset, offset, _, header_size,
      program_entry_size, program_count, size, count, names_index) = header.unpack_from(data)
-    if (elf_type != 2 or machine != supported_machine or header_size != header.size
+    if (elf_type != 2 or machine != supported_machine or elf_version != 1
+            or header_size != header.size
             or program_entry_size != segment.size or size != entry.size
             or not program_count or not count or names_index >= count
             or program_count == 0xffff or names_index == 0xffff):
@@ -79,17 +81,36 @@ def elf_sections(data):
     if sections[names_index][1] != 3:  # SHT_STRTAB
         return {}
     names_offset, names_size = sections[names_index][4:6]
-    if names_offset + names_size > len(data):
+    names_end = names_offset + names_size
+    if names_end > len(data):
         return {}
-    names = data[names_offset:names_offset + names_size]
+    exact_names = (None if section_names is None else
+                   [(name, name.encode("ascii") + b"\0") for name in section_names])
+    # Generic callers can request all names. Bound their aggregate scan and
+    # decoding cost even when section headers reference overlapping suffixes.
+    name_budget = len(data)
     result = {}
     seen_names = set()
     duplicates = set()
     for name_index, kind, flags, address, start, length, *_ in sections:
-        end = names.find(b"\0", name_index)
-        if end == -1:
+        name_start = names_offset + name_index
+        if name_start >= names_end:
             continue
-        name = names[name_index:end].decode("ascii", "replace")
+        if exact_names is None:
+            scan_end = min(names_end, name_start + name_budget)
+            end = data.find(b"\0", name_start, scan_end)
+            if end == -1:
+                if scan_end < names_end:
+                    return {}
+                name_budget -= scan_end - name_start
+                continue
+            name_budget -= end + 1 - name_start
+            name = data[name_start:end].decode("ascii", "replace")
+        else:
+            name = next((name for name, encoded in exact_names
+                         if data.startswith(encoded, name_start, names_end)), None)
+            if name is None:
+                continue
         # A filtered header can still make another header's name ambiguous.
         if name in seen_names:
             duplicates.add(name)
@@ -159,7 +180,7 @@ def read_bom(path):
 def verify(bundle):
     firmware = (bundle / "firmware.elf").read_bytes()
     digest = sha256(firmware)
-    sections = elf_sections(firmware)
+    sections = elf_sections(firmware, section_names=CONTROLLED_SECTIONS)
     documents = {key: read_bom(bundle / filename) for key, filename in FILES.items()}
     for kind, document in documents.items():
         check_schema(document, FILES[kind])

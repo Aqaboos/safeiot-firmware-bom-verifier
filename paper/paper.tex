@@ -79,7 +79,7 @@ Firmware digest only & 4/16 & 0/9 & 1/25 \\
 \end{tabular}
 \end{table}
 
-These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. In the archived local run, the median \texttt{verify()} time over 25 cases was 22.7\,ms (maximum 41.3\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
+These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. In the archived local run, the median \texttt{verify()} time over 25 cases was 17.4\,ms (maximum 35.0\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
 
 One cross-release case attaches a stale AI-BOM from the first build to the second. The model BOM's firmware binding and model digest contradict the second artifact. In the harder case, all three old subject digests are changed to the second firmware digest. The digest-only baseline accepts those subjects, while the verifier still reports disagreements in embedded software metadata, certificate fingerprint, and model bytes.
 

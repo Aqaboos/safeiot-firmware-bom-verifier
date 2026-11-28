@@ -10,7 +10,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from fixtures import digest_entry, write_json
-from verify import (CERT_SECTION, FILES, MODEL_SECTION, RUNTIME_SECTION,
+from verify import (CERT_SECTION, CONTROLLED_SECTIONS, FILES, MODEL_SECTION, RUNTIME_SECTION,
                     SIGNATURE_SECTION, elf_sections, read_bom, sha256, verify)
 
 
@@ -87,6 +87,11 @@ class ControlledReleaseTests(unittest.TestCase):
             write_json(path, document)
         self.assertEqual(verify(self.bundle)["status"], "unverifiable")
 
+    def test_invalid_elf_header_version_cannot_supply_section_evidence(self):
+        payload = bytearray((self.bundle / "firmware.elf").read_bytes())
+        struct.pack_into("<I", payload, 20, 0)  # e_version, distinct from EI_VERSION
+        self.assertEqual(elf_sections(payload, section_names=CONTROLLED_SECTIONS), {})
+
     def test_filtered_duplicate_section_names_cannot_verify_model(self):
         path = self.bundle / "firmware.elf"
         original = path.read_bytes()
@@ -114,6 +119,40 @@ class ControlledReleaseTests(unittest.TestCase):
                 self.assertEqual(checks["model.firmware_binding"]["status"], "verified")
                 self.assertEqual(checks["model.digest"]["status"], "unverifiable")
                 self.assertIsNone(checks["model.digest"]["evidence"])
+
+    def test_controlled_names_ignore_overlapping_long_name_suffixes(self):
+        path = self.bundle / "firmware.elf"
+        original = path.read_bytes()
+        elf = ELFFile(io.BytesIO(original))
+        names = elf.get_section(elf["e_shstrndx"]).data()
+        name_prefix = MODEL_SECTION.encode("ascii") + b".extra"
+        long_name = name_prefix + b"x" * (128 * 1024) + b"\0"
+        section_start = elf["e_shoff"]
+        section_end = section_start + elf["e_shnum"] * elf["e_shentsize"]
+        headers = bytearray(original[section_start:section_end])
+        filtered_header = struct.Struct("<IIQQQQIIQQ")
+        for suffix in range(256):
+            headers.extend(filtered_header.pack(len(names) + suffix, 1, 0, 0, 0, 0, 0, 0, 0, 0))
+
+        payload = bytearray(original)
+        names_header = elf["e_shstrndx"] * elf["e_shentsize"]
+        struct.pack_into("<QQ", headers, names_header + 24, len(payload), len(names) + len(long_name))
+        payload.extend(names + long_name)
+        struct.pack_into("<Q", payload, 40, len(payload))
+        struct.pack_into("<H", payload, 60, len(headers) // elf["e_shentsize"])
+        payload.extend(headers)
+
+        expected = elf_sections(original, section_names=CONTROLLED_SECTIONS)
+        self.assertEqual(set(expected), set(CONTROLLED_SECTIONS))
+        self.assertEqual(elf_sections(payload, section_names=CONTROLLED_SECTIONS), expected)
+        self.assertEqual(elf_sections(payload), {})
+        path.write_bytes(payload)
+        for filename in FILES.values():
+            document_path = self.bundle / filename
+            document = read_bom(document_path)
+            document["metadata"]["component"]["hashes"] = digest_entry(sha256(payload))
+            write_json(document_path, document)
+        self.assertEqual(verify(self.bundle)["status"], "verified")
 
     def test_overlapping_load_segment_cannot_verify_model(self):
         path = self.bundle / "firmware.elf"
