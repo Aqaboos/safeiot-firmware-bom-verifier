@@ -6,7 +6,7 @@
       "verifier": "verified",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 14.418,
+      "runtime_ms": 27.51,
       "expected_exceptions": {},
       "actual_exceptions": {}
     },
@@ -16,7 +16,7 @@
       "verifier": "verified",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 14.221,
+      "runtime_ms": 19.298,
       "expected_exceptions": {},
       "actual_exceptions": {}
     },
@@ -26,7 +26,7 @@
       "verifier": "verified",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 15.346,
+      "runtime_ms": 26.16,
       "expected_exceptions": {},
       "actual_exceptions": {}
     },
@@ -36,7 +36,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "contradicted",
-      "runtime_ms": 8.526,
+      "runtime_ms": 21.439,
       "expected_exceptions": {
         "software.firmware_binding": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
@@ -52,7 +52,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "contradicted",
-      "runtime_ms": 14.715,
+      "runtime_ms": 28.765,
       "expected_exceptions": {
         "crypto.firmware_binding": "contradicted",
         "cross.model_signer": "unverifiable"
@@ -68,7 +68,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "contradicted",
-      "runtime_ms": 16.741,
+      "runtime_ms": 11.233,
       "expected_exceptions": {
         "model.firmware_binding": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -86,7 +86,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 8.174,
+      "runtime_ms": 34.594,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
@@ -102,7 +102,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 15.575,
+      "runtime_ms": 27.425,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
@@ -118,7 +118,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 13.966,
+      "runtime_ms": 17.347,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "cross.model_runtime_metadata": "unverifiable"
@@ -134,7 +134,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 11.323,
+      "runtime_ms": 27.447,
       "expected_exceptions": {
         "crypto.certificate_fingerprint": "contradicted",
         "cross.model_signer": "unverifiable"
@@ -150,7 +150,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 15.048,
+      "runtime_ms": 22.581,
       "expected_exceptions": {
         "crypto.certificate_fingerprint": "contradicted",
         "cross.model_signer": "unverifiable"
@@ -166,7 +166,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 17.477,
+      "runtime_ms": 22.704,
       "expected_exceptions": {
         "model.digest": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -184,7 +184,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 18.418,
+      "runtime_ms": 32.171,
       "expected_exceptions": {
         "model.digest": "contradicted",
         "cross.model_runtime_metadata": "unverifiable",
@@ -202,7 +202,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 15.104,
+      "runtime_ms": 29.493,
       "expected_exceptions": {
         "cross.model_runtime_metadata": "contradicted"
       },
@@ -216,7 +216,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 10.458,
+      "runtime_ms": 41.252,
       "expected_exceptions": {
         "cross.model_signer": "contradicted"
       },
@@ -230,7 +230,7 @@
       "verifier": "unverifiable",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 21.977,
+      "runtime_ms": 7.455,
       "expected_exceptions": {
         "cross.model_runtime_metadata": "unverifiable"
       },
@@ -244,7 +244,7 @@
       "verifier": "unverifiable",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 29.95,
+      "runtime_ms": 23.228,
       "expected_exceptions": {
         "crypto.certificate_fingerprint": "unverifiable",
         "cross.model_signer": "unverifiable"
@@ -260,7 +260,7 @@
       "verifier": "unverifiable",
       "schema_only": "verified",
       "digest_only": "unverifiable",
-      "runtime_ms": 32.701,
+      "runtime_ms": 39.328,
       "expected_exceptions": {
         "model.firmware_binding": "unverifiable",
         "cross.model_runtime_metadata": "unverifiable",
@@ -278,7 +278,7 @@
       "verifier": "unverifiable",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 2.975,
+      "runtime_ms": 4.594,
       "expected_exceptions": {
         "cross.model_signer": "unverifiable"
       },
@@ -292,7 +292,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 2.638,
+      "runtime_ms": 22.546,
       "expected_exceptions": {
         "cross.model_signer": "contradicted"
       },
@@ -306,7 +306,7 @@
       "verifier": "unverifiable",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 2.684,
+      "runtime_ms": 19.607,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "unverifiable",
         "cross.model_runtime_metadata": "unverifiable"
@@ -322,7 +322,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 21.66,
+      "runtime_ms": 18.129,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",
@@ -344,7 +344,7 @@
       "verifier": "verified",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 1.333,
+      "runtime_ms": 1.443,
       "expected_exceptions": {},
       "actual_exceptions": {}
     },
@@ -354,7 +354,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "contradicted",
-      "runtime_ms": 15.136,
+      "runtime_ms": 20.347,
       "expected_exceptions": {
         "model.firmware_binding": "contradicted",
         "model.digest": "contradicted",
@@ -374,7 +374,7 @@
       "verifier": "contradicted",
       "schema_only": "verified",
       "digest_only": "verified",
-      "runtime_ms": 9.071,
+      "runtime_ms": 34.645,
       "expected_exceptions": {
         "software.embedded_runtime_metadata": "contradicted",
         "crypto.certificate_fingerprint": "contradicted",

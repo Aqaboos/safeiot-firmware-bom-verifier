@@ -24,3 +24,5 @@ The [native simulator's provenance and licenses](supplemental/zephyr-native-infe
 The supplemental ArduPilot trial links to upstream firmware and flash images and does not redistribute those binaries. Its scripts and locally authored declarations are under this repository's MIT license.
 
 The supplemental AkiraOS and OpenMV trials likewise download publisher artifacts on demand; their firmware, SBOM, manifest, and model bytes are not included in this repository. See the respective trial READMEs for upstream licensing and provenance. The trial scripts are part of this repository's MIT-licensed source.
+
+The [PX4 supplemental trial](supplemental/px4-official/README.md) also downloads publisher release assets on demand and does not redistribute the firmware packages or SPDX SBOM. Its own scripts are under this repository's MIT license. The [PX4 source](https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/LICENSE) is BSD-3-Clause; the publisher's SPDX document declares CC0-1.0 for the document and Apache-2.0 for its NuttX package row. Those declarations do not grant a blanket license for every component in the firmware.

@@ -26,6 +26,14 @@ jobs:
           python audit.py .artifacts/benchmark/golden .artifacts/benchmark/variant-int8
       - name: Clean example
         run: python verify.py examples/clean > clean-result.json
+      - name: Gate a release candidate
+        run: python pipeline/gate.py examples/clean > safeiot-gate.json
+      - name: Upload release gate decision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safeiot-gate
+          path: safeiot-gate.json
       - name: Recorded Zephyr ARM evidence
         run: |
           python verify.py zephyr_case/arm-bundle > arm-result.json

@@ -1,0 +1,1 @@
+"""SafeIoT release pipeline integration."""

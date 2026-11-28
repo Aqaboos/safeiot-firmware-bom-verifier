@@ -78,18 +78,18 @@ class NativeBundleTests(unittest.TestCase):
         duplicate_index = next(index for index, symbol in enumerate(table.iter_symbols())
                                if index > 0 and symbol.name != "g_model")
         symbol_offset = table["sh_offset"] + duplicate_index * table["sh_entsize"]
-        for case, offset, layout, values in (
-                ("one byte zero-filled", load_offset + 32, "<Q",
+        for reason, offset, layout, values in (
+                ("PT_LOAD must map all g_model bytes at the declared offset", load_offset + 32, "<Q",
                  (address - load["p_vaddr"] + model["st_size"] - 1,)),
-                ("overlapping zero-fill load", note_offset, "<IIQQQQQQ",
+                ("g_model requires one overlapping PT_LOAD", note_offset, "<IIQQQQQQ",
                  (1, 4, (address + 1) % 4096, address + 1, 0, 0, 1, 1)),
-                ("page-offset mismatch with p_align=1", load_offset, "<IIQQQQQQ",
+                ("invalid PT_LOAD page congruence", load_offset, "<IIQQQQQQ",
                  (1, 4, load["p_offset"] + 1, load["p_vaddr"], load["p_paddr"],
                   load["p_filesz"], load["p_memsz"], 1)),
-                ("section disagrees with load", section_offset + 24, "<Q",
+                ("PT_LOAD must map all g_model bytes at the declared offset", section_offset + 24, "<Q",
                  (section["sh_offset"] + 1,)),
-                ("duplicate symbol", symbol_offset, "<I", (model["st_name"],))):
-            with self.subTest(case=case):
+                ("expected one g_model symbol", symbol_offset, "<I", (model["st_name"],))):
+            with self.subTest(reason=reason, offset=offset):
                 data = bytearray(self.firmware)
                 struct.pack_into(layout, data, offset, *values)
                 (self.bundle / "firmware.elf").write_bytes(data)
@@ -98,12 +98,18 @@ class NativeBundleTests(unittest.TestCase):
                     document = json.loads(path.read_bytes())
                     document["metadata"]["component"]["hashes"][0]["content"] = sha256(data)
                     path.write_text(json.dumps(document), encoding="utf-8")
-                report = verify(self.bundle)
+                process = subprocess.run(
+                    [sys.executable, str(HERE / "verify.py"), str(self.bundle)],
+                    capture_output=True, check=False,
+                )
+                self.assertEqual(process.returncode, 3, process.stderr)
+                report = json.loads(process.stdout)
                 checks = {check["rule"]: check for check in report["checks"]}
                 self.assertEqual(report["status"], "unverifiable")
                 self.assertEqual(checks["model.firmware_binding"]["status"], "verified")
                 self.assertEqual(checks["model.digest"]["status"], "unverifiable")
                 self.assertIsNone(checks["model.digest"]["evidence"])
+                self.assertEqual(checks["model.digest"]["abstention_reason"], reason)
 
     def test_disjoint_load_ranges_sharing_model_page_abstain(self):
         for dedicated in (False, True):

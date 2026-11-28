@@ -79,7 +79,7 @@ Firmware digest only & 4/16 & 0/9 & 1/25 \\
 \end{tabular}
 \end{table}
 
-These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. In the archived local run, the median \texttt{verify()} time over 25 cases was 14.7\,ms (maximum 32.7\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
+These rates apply only to the designed cases. They are not estimates of deployment sensitivity or specificity. In the archived local run, the median \texttt{verify()} time over 25 cases was 22.7\,ms (maximum 41.3\,ms); times exclude fixture compilation and do not predict performance on larger firmware.
 
 One cross-release case attaches a stale AI-BOM from the first build to the second. The model BOM's firmware binding and model digest contradict the second artifact. In the harder case, all three old subject digests are changed to the second firmware digest. The digest-only baseline accepts those subjects, while the verifier still reports disagreements in embedded software metadata, certificate fingerprint, and model bytes.
 
@@ -119,7 +119,7 @@ OpenMV v4.8.1 separately publishes a board ROMFS manifest naming a model~\cite{o
 PX4's v1.18.0 release includes flashable FMU-v6X firmware and a board-specific SPDX 2.3 SBOM~\cite{px4}. A supplemental checker matched the SBOM's NuttX revision to a unique NUL-terminated string at offset \texttt{0x186503} in the decompressed flash payload. The v1.17.0 control for the same board contained its own tagged NuttX revision. Each revision was absent from the other payload. This corroborates one compiled-in version identifier. The SBOM root labels the build \texttt{v1.18.0-dirty}; the source, SBOM, and firmware share a publisher, and the trial had no device execution (\path{supplemental/px4-official/README.md}).
 
 \section{Pipeline use}
-The verifier exits with distinct codes for verified, contradicted, invalid input or operational error, and unverifiable. CI can retain the JSON report and block release on contradictions while routing unverifiable claims for review. Manufacturers can attach reports to releases; auditors can inspect the exact firmware bytes supporting each rule. Adding a new device requires an extractor for its artifact format and explicit evidence rules. Neither unsupported input nor a missing claim should silently become verified.
+The verifier exits with distinct codes for verified, contradicted, invalid input or operational error, and unverifiable. A standalone release gate maps these outcomes to a JSON decision, retains the verifier report and abstention reasons, and permits release only for the verified result. CI archives that decision for review. Manufacturers can attach reports to releases; auditors can inspect the exact firmware bytes supporting each rule. Adding a new device requires an extractor for its artifact format and explicit evidence rules. Neither unsupported input nor a missing claim should silently become verified.
 
 This complements inventory generation. Zephyr's \texttt{west spdx} command can generate a software inventory from build metadata~\cite{zephyr}; our profile checks a subset of separately declared claims against a supplied binary. It does not replace a generator, vulnerability scanner, license scanner, or analyst review.
 

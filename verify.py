@@ -83,8 +83,17 @@ def elf_sections(data):
         return {}
     names = data[names_offset:names_offset + names_size]
     result = {}
+    seen_names = set()
     duplicates = set()
     for name_index, kind, flags, address, start, length, *_ in sections:
+        end = names.find(b"\0", name_index)
+        if end == -1:
+            continue
+        name = names[name_index:end].decode("ascii", "replace")
+        # A filtered header can still make another header's name ambiguous.
+        if name in seen_names:
+            duplicates.add(name)
+        seen_names.add(name)
         if kind != 1 or not (flags & 2) or not length or start + length > len(data):
             continue
         # A section's on-disk bytes are evidence only when exactly one PT_LOAD
@@ -105,12 +114,6 @@ def elf_sections(data):
         if not (begin <= start and start + length <= begin + file_size
                 and address - base == start - begin):
             continue
-        end = names.find(b"\0", name_index)
-        if end == -1:
-            continue
-        name = names[name_index:end].decode("ascii", "replace")
-        if name in result:
-            duplicates.add(name)
         result[name] = (start, data[start:start + length])
     return {name: value for name, value in result.items() if name not in duplicates}
 
@@ -119,11 +122,11 @@ def native_model_evidence(firmware):
     try:
         model = locate_model(firmware)
     except (ELFError, ValueError, IndexError, KeyError, TypeError, AttributeError,
-            RecursionError, struct.error):
-        return None
-    return {"file": "firmware.elf", "section": model["section"], "symbol": model["symbol"],
-            "offset": model["file_offset"], "length": model["size"],
-            "sha256": model["observed_sha256"]}
+            RecursionError, struct.error) as error:
+        return None, str(error) or type(error).__name__
+    return ({"file": "firmware.elf", "section": model["section"], "symbol": model["symbol"],
+             "offset": model["file_offset"], "length": model["size"],
+             "sha256": model["observed_sha256"]}, None)
 
 
 def declared_hash(component):
@@ -230,11 +233,14 @@ def verify(bundle):
 
     model_claim = claim("model")
     model_evidence = section_evidence(MODEL_SECTION)
+    model_abstention_reason = None
     if model_claim and model_evidence is None:
-        model_evidence = native_model_evidence(firmware)
+        model_evidence, model_abstention_reason = native_model_evidence(firmware)
     model_hash = model_evidence["sha256"] if model_evidence else None
     model_status = compare("model.digest", declared_hash(model_claim), model_hash, model_evidence,
                            requires_claim=bool(model_claim))
+    if model_abstention_reason is not None:
+        findings[-1]["abstention_reason"] = model_abstention_reason
 
     declared_runtime_ref = property_value(model_claim, RUNTIME_REF)
     runtime_evidence = {"model": model_evidence, "runtime": section_evidence(RUNTIME_SECTION),

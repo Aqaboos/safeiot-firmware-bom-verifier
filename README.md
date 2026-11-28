@@ -41,7 +41,7 @@ Three supplemental [publisher-artifact trials](supplemental/akiraos-official/REA
 
 The demo writes firmware.elf, provenance.json and three example BOM declarations to the output directory. The last command should exit with status 1 and report three artifact-level contradictions. The SHA-256 of the current firmware still matches all three file declarations in that example.
 
-Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid input or an operational error, and 3 for unverifiable. CI can archive the JSON and use the exit status as a gate. The verifier reads regular files and never executes the ELF.
+Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid input or an operational error, and 3 for unverifiable. The [release pipeline gate](pipeline/README.md) wraps these outcomes in a JSON decision that CI can retain for every run. The verifier reads regular files and never executes the ELF.
 
 ## Supported evidence
 
@@ -54,7 +54,7 @@ Verification exits with code 0 for verified, 1 for contradicted, 2 for invalid i
 | Model to runtime metadata linkage | The AI-BOM reference resolves to the checked SBOM metadata for the same firmware. |
 | Model to signer linkage | The AI-BOM reference resolves to the checked CBOM certificate, and the packaged Ed25519 signature verifies over the extracted model under the packaged public key. |
 
-The verifier first rejects structurally invalid CycloneDX BOMs, duplicate JSON object keys, duplicate BOM references and cryptographic asset types outside its certificate profile. An omitted supported component is a discrepancy when its evidence is available. Missing claim fields or unobservable evidence can make a check inconclusive. A section must agree with exactly one declared load interval. For x86-64, any other declared load interval touching the same 4 KiB pages also makes the evidence inconclusive. ARM uses byte-level intervals. These checks describe static ELF evidence. Actual process mappings require runtime evidence. Signer trust, certificate validity, model name, model behavior, runtime compatibility and actual runtime use lie outside the supported claims. The controlled benchmark's fixture runtime does not perform inference.
+The verifier first rejects structurally invalid CycloneDX BOMs, duplicate JSON object keys, duplicate BOM references and cryptographic asset types outside its certificate profile. An omitted supported component is a discrepancy when its evidence is available. Missing claim fields or unobservable evidence can make a check inconclusive. It withholds a named ELF section when any other section header uses the same decoded name, including a header that would otherwise be filtered out. A rejected native `g_model` fallback records its abstention reason in the `model.digest` check. A section must agree with exactly one declared load interval. For x86-64, any other declared load interval touching the same 4 KiB pages also makes the evidence inconclusive. ARM uses byte-level intervals. These checks describe static ELF evidence. Actual process mappings require runtime evidence. Signer trust, certificate validity, model name, model behavior, runtime compatibility and actual runtime use lie outside the supported claims. The controlled benchmark's fixture runtime does not perform inference.
 
 [Extension guide](docs/EXTENDING.md): adding a device or image format, a BOM parser, a rule, and labeled benchmark cases.
 

@@ -1,10 +1,13 @@
 """Regression tests for input rejection and evidence boundaries."""
 
+import io
 import shutil
 import struct
 import tempfile
 import unittest
 from pathlib import Path
+
+from elftools.elf.elffile import ELFFile
 
 from fixtures import digest_entry, write_json
 from verify import (CERT_SECTION, FILES, MODEL_SECTION, RUNTIME_SECTION,
@@ -83,6 +86,34 @@ class ControlledReleaseTests(unittest.TestCase):
             document["metadata"]["component"]["hashes"] = digest_entry(sha256(payload))
             write_json(path, document)
         self.assertEqual(verify(self.bundle)["status"], "unverifiable")
+
+    def test_filtered_duplicate_section_names_cannot_verify_model(self):
+        path = self.bundle / "firmware.elf"
+        original = path.read_bytes()
+        elf = ELFFile(io.BytesIO(original))
+        model_name = elf.get_section_by_name(MODEL_SECTION)["sh_name"]
+        for section_name in (".comment", ".bss"):
+            with self.subTest(section=section_name):
+                section_index = elf.get_section_index(section_name)
+                header_offset = elf["e_shoff"] + section_index * elf["e_shentsize"]
+                payload = bytearray(original)
+                struct.pack_into("<I", payload, header_offset, model_name)
+                path.write_bytes(payload)
+                for filename in FILES.values():
+                    document_path = self.bundle / filename
+                    document = read_bom(document_path)
+                    document["metadata"]["component"]["hashes"] = digest_entry(sha256(payload))
+                    write_json(document_path, document)
+
+                sections = elf_sections(payload)
+                self.assertNotIn(MODEL_SECTION, sections)
+                self.assertIn(RUNTIME_SECTION, sections)
+                report = verify(self.bundle)
+                checks = {check["rule"]: check for check in report["checks"]}
+                self.assertEqual(report["status"], "unverifiable")
+                self.assertEqual(checks["model.firmware_binding"]["status"], "verified")
+                self.assertEqual(checks["model.digest"]["status"], "unverifiable")
+                self.assertIsNone(checks["model.digest"]["evidence"])
 
     def test_overlapping_load_segment_cannot_verify_model(self):
         path = self.bundle / "firmware.elf"
