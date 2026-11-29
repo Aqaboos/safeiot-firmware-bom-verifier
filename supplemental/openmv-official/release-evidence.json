@@ -1,0 +1,56 @@
+{
+  "archive_sha256": "02e415575caac4730ef6a47113267f1b7153fe0337845adf4cd8b4cfd0c9528d",
+  "board": "OPENMV4P",
+  "control": null,
+  "firmware_elf_sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+  "firmware_bin_sha256": "25a7e70c69f5692e54d43d16cea118755e50560d7c6a72b37f9cee090ace2d4a",
+  "software.mbedtls_version": {
+    "claimed": "3.6.2",
+    "observed": "3.6.2",
+    "status": "verified",
+    "evidence": [
+      {
+        "symbol": "mbedtls_version_obj",
+        "address": 136036956,
+        "elf_offset": 1561180,
+        "flash_offset": 1557084,
+        "length": 16,
+        "sha256": "1ea9329f77389a9f7b23983c052fabd29cabf2a98a1abffe01da19aac2f7ed9d"
+      },
+      {
+        "address": 135975442,
+        "elf_offset": 1499666,
+        "flash_offset": 1495570,
+        "length": 15,
+        "sha256": "5df5130069aad7c011643bc296115ae7ae8772c7d5779a5629b1dd5427d208a2"
+      }
+    ]
+  },
+  "crypto.mbedtls_sha256_algorithm": {
+    "claimed": "SHA-256",
+    "observed": "SHA-256",
+    "status": "verified",
+    "evidence": [
+      {
+        "symbol": "mbedtls_sha256",
+        "address": 135236460,
+        "elf_offset": 760684,
+        "flash_offset": 756588,
+        "length": 204,
+        "sha256": "f6f8188dc0897e131126f50396d30293e62f4d190e7f9d338084129feda207ad"
+      }
+    ]
+  },
+  "ai.packaged_model_digest": {
+    "name": "fomo_face_detection.tflite",
+    "claimed": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+    "observed": "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb4",
+    "status": "verified",
+    "evidence": {
+      "member": "OPENMV4P/romfs0.img",
+      "member_sha256": "74253ccfd248b17b7bb608945d0e4a20530ff1c018b056e2c2ecfb5a4b442717",
+      "offset": 7872,
+      "length": 57040
+    }
+  }
+}

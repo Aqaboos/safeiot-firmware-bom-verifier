@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -53,15 +54,12 @@ def extract_romfs(image):
     return members
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Compare OpenMV OPENMV4P ROMFS model evidence.")
-    parser.add_argument("inputs", type=Path, help="Directory with the pinned upstream files")
-    parser.add_argument("--claim-sha256", help="Supply a local digest control")
-    args = parser.parse_args()
-    manifest = (args.inputs / "romfs.json").read_bytes()
-    source_model = (args.inputs / MODEL).read_bytes()
-    archive = args.inputs / "openmv-v4.8.1.zip"
-    archive_hash = sha256(archive.read_bytes())
+def evaluate(inputs, claimed_digest=None, *, archive_bytes=None):
+    manifest = (inputs / "romfs.json").read_bytes()
+    source_model = (inputs / MODEL).read_bytes()
+    if archive_bytes is None:
+        archive_bytes = (inputs / "openmv-v4.8.1.zip").read_bytes()
+    archive_hash = sha256(archive_bytes)
     if archive_hash != "02e415575caac4730ef6a47113267f1b7153fe0337845adf4cd8b4cfd0c9528d":
         raise ValueError("Archive differs from release SHA-256")
     if sha256(manifest) != "bf26ac614f29f00ee1ac58d36936d295c8550be853081f8424d1da7dfa485332":
@@ -74,7 +72,7 @@ def main():
     ]
     if len(declarations) != 1:
         raise ValueError("No unique upstream model declaration")
-    with zipfile.ZipFile(archive) as release:
+    with zipfile.ZipFile(io.BytesIO(archive_bytes)) as release:
         members = release.namelist()
         romfs = release.read(BOARD + "/romfs0.img")
         elf = release.read(BOARD + "/firmware.elf")
@@ -103,13 +101,22 @@ def main():
         "firmware_elf_machine": int.from_bytes(elf[18:20], "little"),
         "firmware_elf_exact_model_occurrences": elf.count(model),
     }
-    claim_sha256 = args.claim_sha256 or report["reference_model_sha256"]
+    claim_sha256 = claimed_digest or report["reference_model_sha256"]
     if not re.fullmatch(r"[0-9a-fA-F]{64}", claim_sha256):
         raise ValueError("Claimed SHA-256 must be 64 hexadecimal characters")
     claim_sha256 = claim_sha256.lower()
     report["compared_sha256"] = claim_sha256
-    report["digest_source"] = "local control" if args.claim_sha256 else "tagged publisher model bytes"
+    report["digest_source"] = "local control" if claimed_digest else "tagged publisher model bytes"
     report["status"] = "verified" if claim_sha256 == report["model_sha256"] else "contradicted"
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Compare OpenMV OPENMV4P ROMFS model evidence.")
+    parser.add_argument("inputs", type=Path, help="Directory with the pinned upstream files")
+    parser.add_argument("--claim-sha256", help="Supply a local digest control")
+    args = parser.parse_args()
+    report = evaluate(args.inputs, args.claim_sha256)
     print(json.dumps(report, indent=2))
     return 0 if report["status"] == "verified" else 1
 

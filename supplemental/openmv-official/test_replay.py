@@ -12,6 +12,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 RELEASE = HERE.parents[1]
 WRONG_DIGEST = "fc3aec94b4b02dc6819db3e2d63bfd8055c9757fb350008538d4c1604aea4cb5"
+RELEASE_RULES = ("software.mbedtls_version", "crypto.mbedtls_sha256_algorithm", "ai.packaged_model_digest")
 
 
 def run_report(command, exit_code):
@@ -52,6 +53,22 @@ def check_offline_abstention():
     print("ARM model abstention matched the recorded OpenMV model check.")
 
 
+def check_release_controls(inputs):
+    checker = HERE / "replay_release_evidence.py"
+    check_report([checker, inputs], 0, "release-evidence.json")
+    controls = (
+        ("software", 1, ("contradicted", "verified", "verified")),
+        ("crypto", 1, ("verified", "contradicted", "verified")),
+        ("model", 1, ("verified", "verified", "contradicted")),
+        ("missing-flash-evidence", 3, ("unverifiable", "unverifiable", "verified")),
+    )
+    for control, exit_code, expected in controls:
+        actual = run_report([checker, inputs, "--control", control], exit_code)
+        statuses = tuple(actual[rule]["status"] for rule in RELEASE_RULES)
+        if statuses != expected:
+            raise ValueError(f"{control} expected {expected}, got {statuses}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -66,6 +83,7 @@ def main():
     checker = HERE / "verify_openmv_romfs.py"
     check_report([checker, inputs], 0, "openmv-romfs-evidence.json")
     check_report([checker, inputs, "--claim-sha256", WRONG_DIGEST], 1, "openmv-romfs-digest-control.json")
+    check_release_controls(inputs)
 
     with tempfile.TemporaryDirectory(prefix="safeiot-openmv-") as temporary:
         bundle = Path(temporary)
@@ -75,7 +93,7 @@ def main():
             (bundle / "firmware.elf").write_bytes(archive.read("OPENMV4P/firmware.elf"))
         check_report([RELEASE / "verify.py", bundle], 1, "model-abstention-fixture-control.json")
 
-    print("OpenMV official evidence and both controls matched all recorded results.")
+    print("OpenMV publisher evidence and local controls matched all recorded results.")
 
 
 if __name__ == "__main__":
