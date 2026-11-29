@@ -1,0 +1,27 @@
+{
+  "input_sha256": {
+    "rootfs.tar.gz": "28552eed48b5a369bb7ea37cdbede704efe168ba9c5a239fe006f7a0dea3840b",
+    "openwrt-25.12.0-x86-64.bom.cdx.json": "44be74b1c336de876a672ad7182ce141007045645056ec0b69465996468c1dea",
+    "openwrt-25.12.0-x86-64.manifest": "8e94ceacc4813814fa5db300ca601e998f535c24bf5f80cfc0b247df27683d0c"
+  },
+  "local_control": "mismatch",
+  "software": {
+    "status": "contradicted",
+    "package": "ca-bundle",
+    "sbom_spec_version": "1.4",
+    "sbom_upstream_version": "20250419",
+    "compared_upstream_version": "19000101",
+    "publisher_manifest_package_version": "20250419-r2",
+    "installed_package_version": "20250419-r2",
+    "installed_db_member": "./lib/apk/db/installed",
+    "installed_db_sha256": "5c3461f730478f1ac9d4b8ee7284ed2452af87a6ee6c640675e4c6c65df5989f"
+  },
+  "certificate": {
+    "claim_der_sha256": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c0",
+    "bundle_member": "./etc/ssl/certs/ca-certificates.crt",
+    "status": "contradicted",
+    "bundle_sha256": "714d457d580922dbf1d0be8bd35ba236a842b50b0072ae791582a19adef772a5",
+    "certificates_parsed": 150,
+    "matched_pem_byte_ranges": []
+  }
+}
