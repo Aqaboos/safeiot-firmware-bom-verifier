@@ -1,0 +1,85 @@
+{
+  "board": "OPENMV4P",
+  "releases": {
+    "v4.6.20": {
+      "archive_sha256": "8f4a9d06c3e765510178a12fb432ff517db6a65ad726fafecc5e9a70bcf06d0c",
+      "header_sha256": "1e565d615784289798e13a524b1bb34fc5c2af992612818ee476e14a4a7cd0a4",
+      "firmware_elf_sha256": "e8e673e517ec20006faf6feafc8f0860e24eae32ce06b5fa38b9ce01f1a232e3",
+      "firmware_bin_sha256": "58f2ebfdfb48cc8a623e49d0c6fd71aef67a5629c5c9d1cbaab2ff14e7d67046",
+      "reference_version": "3.5.1",
+      "observed_version": "3.5.1",
+      "version_evidence": [
+        {
+          "symbol": "mbedtls_version_obj",
+          "address": 136162436,
+          "elf_offset": 1686660,
+          "flash_offset": 1682564,
+          "length": 16,
+          "sha256": "98681a7f33829d56b6e7fff470f3f0b24942c011c6ecde157b0143f79904089e"
+        },
+        {
+          "address": 136020818,
+          "elf_offset": 1545042,
+          "flash_offset": 1540946,
+          "length": 15,
+          "sha256": "0652408e1c6391f10d153e06d304b38d7cec54ddf16f142036ade550ae9ff0a6"
+        }
+      ]
+    },
+    "v4.8.1": {
+      "archive_sha256": "02e415575caac4730ef6a47113267f1b7153fe0337845adf4cd8b4cfd0c9528d",
+      "header_sha256": "71dcc5a8eb89cfed67796581c879c76da427549504067a4e529084a92a302ad1",
+      "firmware_elf_sha256": "d63ed1a4dff9643a0c79daec3bc560108d8682aa2559f934b109cba6129d43fc",
+      "firmware_bin_sha256": "25a7e70c69f5692e54d43d16cea118755e50560d7c6a72b37f9cee090ace2d4a",
+      "reference_version": "3.6.2",
+      "observed_version": "3.6.2",
+      "version_evidence": [
+        {
+          "symbol": "mbedtls_version_obj",
+          "address": 136036956,
+          "elf_offset": 1561180,
+          "flash_offset": 1557084,
+          "length": 16,
+          "sha256": "1ea9329f77389a9f7b23983c052fabd29cabf2a98a1abffe01da19aac2f7ed9d"
+        },
+        {
+          "address": 135975442,
+          "elf_offset": 1499666,
+          "flash_offset": 1495570,
+          "length": 15,
+          "sha256": "5df5130069aad7c011643bc296115ae7ae8772c7d5779a5629b1dd5427d208a2"
+        }
+      ]
+    }
+  },
+  "pairings": [
+    {
+      "reference_release": "v4.6.20",
+      "firmware_release": "v4.6.20",
+      "claimed": "3.5.1",
+      "observed": "3.5.1",
+      "status": "verified"
+    },
+    {
+      "reference_release": "v4.6.20",
+      "firmware_release": "v4.8.1",
+      "claimed": "3.5.1",
+      "observed": "3.6.2",
+      "status": "contradicted"
+    },
+    {
+      "reference_release": "v4.8.1",
+      "firmware_release": "v4.6.20",
+      "claimed": "3.6.2",
+      "observed": "3.5.1",
+      "status": "contradicted"
+    },
+    {
+      "reference_release": "v4.8.1",
+      "firmware_release": "v4.8.1",
+      "claimed": "3.6.2",
+      "observed": "3.6.2",
+      "status": "verified"
+    }
+  ]
+}

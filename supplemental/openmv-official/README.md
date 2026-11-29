@@ -60,3 +60,36 @@ Run `python replay_release_evidence.py $inputs` after fetching the three files a
 | Withheld flash evidence | Unverifiable | Unverifiable | Verified | 3 |
 
 The archive digest matches in all five runs, including all three stale-claim controls. The added checks exercise evidence relevant to the three BOM domains through a separate board-specific replay. The claims are local and the release supplies no three-BOM set to verify. ELF symbols corroborate compiled inclusion for the SHA-256 API. Execution, cryptographic behavior, full dependency and primitive inventories, signer identity, model-to-runtime linkage, and accuracy across other firmware lie outside this replay.
+
+## Cross-release Mbed TLS version control
+
+Two official OpenMV releases for the same OPENMV4P board declare different Mbed TLS versions in their tagged dependency source. Follow each OpenMV tree's MicroPython gitlink, then the MicroPython tree's `lib/mbedtls` gitlink to `include/mbedtls/build_info.h`. The v4.6.20 MicroPython path is `src/lib/micropython`. For v4.8.1 it is `lib/micropython`.
+
+| Release | OpenMV tree | MicroPython tree | Mbed TLS header |
+| --- | --- | --- | --- |
+| [v4.6.20](https://github.com/openmv/openmv/releases/tag/v4.6.20) | [`3b1a367`](https://api.github.com/repos/openmv/openmv/git/trees/3b1a367b3e2045f4506ac894792c0124cbe7bf95?recursive=1) | [`827c2b8`](https://api.github.com/repos/openmv/micropython/git/trees/827c2b859fa723fde55a6bb2efc9df4d64da71de?recursive=1) | [`3.5.1` at `edb8fec`](https://github.com/Mbed-TLS/mbedtls/blob/edb8fec9882084344a314368ac7fd957a187519c/include/mbedtls/build_info.h#L27-L38) |
+| [v4.8.1](https://github.com/openmv/openmv/releases/tag/v4.8.1) | [`2c24e0b`](https://api.github.com/repos/openmv/openmv/git/trees/2c24e0b7812cab1f22ed4fc0c68c67fcea6cecb0?recursive=1) | [`13d1192`](https://api.github.com/repos/openmv/micropython/git/trees/13d1192db30d69048a7ff4e7f54bd51650db4ad1?recursive=1) | [`3.6.2` at `107ea89`](https://github.com/Mbed-TLS/mbedtls/blob/107ea89daaefb9867ea9121002fbbdf926780e98/include/mbedtls/build_info.h#L27-L38) |
+
+The test reads the version from each unmodified header and resolves each ELF's `mbedtls_version_obj` pointer. It checks the 16-byte object and 15-byte NUL-terminated version string against the corresponding `firmware.bin` ranges. Both matching pairings verify. Both cross-release pairings contradict under the same check.
+
+| Source reference | v4.6.20 firmware | v4.8.1 firmware |
+| --- | --- | --- |
+| v4.6.20 header (3.5.1) | Verified | Contradicted |
+| v4.8.1 header (3.6.2) | Contradicted | Verified |
+
+From this directory, install the requirements, download the four inputs outside the checkout and run the offline regression. The two archives total approximately 150 MiB.
+
+~~~powershell
+$crossInputs = Join-Path ([System.IO.Path]::GetTempPath()) safeiot-openmv-cross-release
+New-Item -ItemType Directory -Force $crossInputs | Out-Null
+python -m pip install -r ../../requirements.txt
+curl.exe -fLsS https://github.com/openmv/openmv/releases/download/v4.6.20/firmware_v4.6.20.zip -o "$crossInputs/openmv-v4.6.20.zip"
+curl.exe -fLsS https://github.com/openmv/openmv/releases/download/v4.8.1/firmware_v4.8.1.zip -o "$crossInputs/openmv-v4.8.1.zip"
+curl.exe -fLsS https://raw.githubusercontent.com/Mbed-TLS/mbedtls/edb8fec9882084344a314368ac7fd957a187519c/include/mbedtls/build_info.h -o "$crossInputs/v4.6.20-build_info.h"
+curl.exe -fLsS https://raw.githubusercontent.com/Mbed-TLS/mbedtls/107ea89daaefb9867ea9121002fbbdf926780e98/include/mbedtls/build_info.h -o "$crossInputs/v4.8.1-build_info.h"
+python test_cross_release_version.py $crossInputs
+~~~
+
+Exit 0 means the four expected outcomes and all source and firmware evidence fields match the [recorded output](cross-release-version-evidence.json). The test rejects inputs that differ from any of the four SHA-256 pins. The v4.6.20 archive pin was measured from the direct publisher download because the [release API](https://api.github.com/repos/openmv/openmv/releases/tags/v4.6.20) provides no asset digest. The v4.8.1 pin matches GitHub's listed digest.
+
+This checks one embedded software-version claim. The v4.6.20 OPENMV4P archive has no ROMFS image for a comparable model-packaging check. A publisher three-BOM set, runtime verification, and independent signer evidence remain absent from this replay. The mixed OpenMV firmware licenses described above apply. Download the archives and headers directly from upstream and keep them outside submission artifacts.
