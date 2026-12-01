@@ -1,0 +1,35 @@
+name: Publisher release evidence supplement
+
+on:
+  push:
+    paths: ['supplemental/publisher-holdout/**', '.github/workflows/publisher-holdout.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: ${{ github.workspace }}/supplemental/openmv-official
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pyelftools==0.32
+      - name: Run focused classification and artifact-boundary tests
+        run: |
+          python -B -m unittest discover -s supplemental/publisher-holdout -p test_openmv.py -v
+          python -B -m unittest discover -s supplemental/publisher-holdout/home_assistant -p 'test_*.py' -v
+      - name: Reproduce the two recorded publisher reports
+        run: |
+          folder=supplemental/publisher-holdout
+          python -B "$folder/openmv_release.py" --output "$RUNNER_TEMP/openmv.json"
+          python -B "$folder/home_assistant/verify_voice_pe.py" > "$RUNNER_TEMP/voice-pe.json"
+          cmp "$folder/reports/openmv-v5.0.1.json" "$RUNNER_TEMP/openmv.json"
+          cmp "$folder/reports/voice-pe-26.9.0.json" "$RUNNER_TEMP/voice-pe.json"

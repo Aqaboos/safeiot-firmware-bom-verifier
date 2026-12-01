@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "firmware_release_binding": {
+      "status": "verified"
+    },
+    "model_membership": {
+      "matches": [
+        {
+          "model_end_exclusive": 451288,
+          "model_start": 370464,
+          "segment_end_exclusive": 1612276,
+          "segment_index": 0,
+          "segment_load_address": 1008205856,
+          "segment_start": 32
+        }
+      ],
+      "segment_count": 6,
+      "status": "verified"
+    }
+  },
+  "inputs": {
+    "firmware": {
+      "sha256": "557651452f49f335bc38e7dbed793547e535ee920b660fcbe860a2e3f1d1a842",
+      "size": 3250048,
+      "url": "https://github.com/esphome/home-assistant-voice-pe/releases/download/26.9.0/home-assistant-voice-esp32s3.ota.bin"
+    },
+    "firmware_yaml": {
+      "sha256": "e69845fd24011c37969ffd8c373a87babaead41d8785a12a85f51b6b672103c4",
+      "size": 71444,
+      "url": "https://raw.githubusercontent.com/esphome/home-assistant-voice-pe/2644f4c794271d735d182ca7ebf899ed46164f4e/home-assistant-voice.yaml"
+    },
+    "model": {
+      "sha256": "d89128c4d16a72de429119fb2254ce46649553c2a24f5dd840175c80d7b9d094",
+      "size": 80824,
+      "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.tflite"
+    },
+    "model_manifest": {
+      "sha256": "f8026e2ce93a0855ca23483036fd2d74ee924a2588d9ea6a6c6c7478fbf4be57",
+      "size": 416,
+      "url": "https://github.com/kahrendt/microWakeWord/releases/download/okay_nabu_20241226.3/okay_nabu.json"
+    }
+  },
+  "publisher_firmware_configuration": "https://github.com/esphome/home-assistant-voice-pe/blob/2644f4c794271d735d182ca7ebf899ed46164f4e/home-assistant-voice.yaml",
+  "publisher_firmware_release": "26.9.0",
+  "publisher_model_declaration_line": 1729
+}

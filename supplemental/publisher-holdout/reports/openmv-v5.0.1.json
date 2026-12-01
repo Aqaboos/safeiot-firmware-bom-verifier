@@ -1,0 +1,139 @@
+{
+  "release": "v5.0.1",
+  "board": "OPENMV4P",
+  "release_archive": {
+    "url": "https://github.com/openmv/openmv/releases/download/v5.0.1/firmware_v5.0.1.zip",
+    "sha256": "1338b9607b57d88cf1de5aee115ea0e18cb17d06ff4d8dc55d6c022dba66dbc8",
+    "length": 90999894
+  },
+  "source_pins": {
+    "openmv": "631681e5ac5ab332c920b6bf9cd3dba5cf299eac",
+    "micropython": "dd984559aa42841908b78397b7dac32f57da803f",
+    "mbedtls": "107ea89daaefb9867ea9121002fbbdf926780e98"
+  },
+  "source_references": {
+    "manifest": {
+      "url": "https://raw.githubusercontent.com/openmv/openmv/631681e5ac5ab332c920b6bf9cd3dba5cf299eac/boards/OPENMV4P/romfs_config.json",
+      "sha256": "bf26ac614f29f00ee1ac58d36936d295c8550be853081f8424d1da7dfa485332"
+    },
+    "model": {
+      "url": "https://raw.githubusercontent.com/openmv/openmv/631681e5ac5ab332c920b6bf9cd3dba5cf299eac/lib/models/person_detect.tflite",
+      "sha256": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d"
+    },
+    "micropython_config": {
+      "url": "https://raw.githubusercontent.com/openmv/micropython/dd984559aa42841908b78397b7dac32f57da803f/extmod/mbedtls/mbedtls_config_common.h",
+      "sha256": "e23d9eb67e5dd09a9fbb327bb4f8c8846e9968c2bfdd96d2c118044069235d8f"
+    },
+    "micropython_version_object": {
+      "url": "https://raw.githubusercontent.com/openmv/micropython/dd984559aa42841908b78397b7dac32f57da803f/extmod/modtls_mbedtls.c",
+      "sha256": "f7a23c66568d4e274cdbd7773e2eb82a4d299483f108c57aee1c7a0e7a47ae57"
+    },
+    "version": {
+      "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/107ea89daaefb9867ea9121002fbbdf926780e98/include/mbedtls/build_info.h",
+      "sha256": "71dcc5a8eb89cfed67796581c879c76da427549504067a4e529084a92a302ad1"
+    },
+    "crypto_api": {
+      "url": "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/107ea89daaefb9867ea9121002fbbdf926780e98/include/mbedtls/sha256.h",
+      "sha256": "a2ee050ca15b7598a8d227cac0e0ec9fd6c38615b817737a8007e90b3feab0d9"
+    }
+  },
+  "publisher_model_declaration": {
+    "type": "tflite",
+    "path": "{TOP}/lib/models/person_detect.tflite",
+    "alignment": 16,
+    "optimize": "Performance"
+  },
+  "archive_board_members": [
+    "OPENMV4P/romfs.stamp",
+    "OPENMV4P/bootloader.elf",
+    "OPENMV4P/openmv.bin",
+    "OPENMV4P/romfs0.img",
+    "OPENMV4P/bootloader.bin",
+    "OPENMV4P/firmware.elf",
+    "OPENMV4P/firmware.bin"
+  ],
+  "observed_artifacts": {
+    "OPENMV4P/firmware.elf": {
+      "sha256": "e9cadfe3262e36134aabf44173febd2d38f2c80c6a61f815a4f9f340de72f111",
+      "length": 11132276
+    },
+    "OPENMV4P/firmware.bin": {
+      "sha256": "ae3b4a4cbf02741f586e49b9290ecf874dce17b4e88aff8e4a5689ebcfee4adc",
+      "length": 1733012
+    },
+    "OPENMV4P/romfs0.img": {
+      "sha256": "74253ccfd248b17b7bb608945d0e4a20530ff1c018b056e2c2ecfb5a4b442717",
+      "length": 1006388
+    }
+  },
+  "selected_checks": {
+    "software": {
+      "claimed": "3.6.2",
+      "observed": "3.6.2",
+      "status": "verified",
+      "evidence": [
+        {
+          "symbol": "mbedtls_version_obj",
+          "address": 136196340,
+          "elf_offset": 1720564,
+          "flash_offset": 1716468,
+          "length": 16,
+          "sha256": "8db4ca05189502056c60c2f61491c7d75b85a56782229af0740f4dcb3a82841a"
+        },
+        {
+          "address": 136034956,
+          "elf_offset": 1559180,
+          "flash_offset": 1555084,
+          "length": 15,
+          "sha256": "5df5130069aad7c011643bc296115ae7ae8772c7d5779a5629b1dd5427d208a2"
+        }
+      ]
+    },
+    "crypto_compiled_symbol": {
+      "claimed": "SHA-256",
+      "observed": "SHA-256",
+      "status": "verified",
+      "evidence": [
+        {
+          "symbol": "mbedtls_sha256",
+          "address": 135158904,
+          "elf_offset": 683128,
+          "flash_offset": 679032,
+          "length": 204,
+          "sha256": "250f46d40995813c08c863d3c8ba889d6738139c8fdd9b7846bd184c7336a76c"
+        }
+      ]
+    },
+    "ai_model_packaging": {
+      "claimed": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "observed": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "evidence": {
+        "member": "OPENMV4P/romfs0.img",
+        "offset": 94544,
+        "length": 300568,
+        "container_sha256": "74253ccfd248b17b7bb608945d0e4a20530ff1c018b056e2c2ecfb5a4b442717",
+        "aligned": true
+      },
+      "status": "verified"
+    }
+  },
+  "author_evidence_withholding_controls": {
+    "flash_withheld": {
+      "software": {
+        "claimed": "3.6.2",
+        "status": "unverifiable",
+        "reason": "Corresponding range is unavailable in the flash binary"
+      },
+      "crypto_compiled_symbol": {
+        "claimed": "SHA-256",
+        "status": "unverifiable",
+        "reason": "Corresponding range is unavailable in the flash binary"
+      }
+    },
+    "romfs_withheld": {
+      "claimed": "808cfdfc0cf3a6fa6f6fa26bfa379ea97c16d5db7334637766e39c3408502e9d",
+      "status": "unverifiable",
+      "reason": "ROMFS withheld"
+    }
+  }
+}
