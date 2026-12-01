@@ -2,6 +2,16 @@
 
 An offline command-line prototype checks three CycloneDX 1.7 declarations against a single firmware ELF. It reports verified, contradicted, or unverifiable for each supported check. Reports include the file offset, length and SHA-256 of available evidence.
 
+## Evidence map
+
+| Evidence | What it shows |
+| --- | --- |
+| [Controlled three-BOM benchmark](#controlled-benchmark) | The project authored the 25 cases and their expected labels. The full verifier found all 16 seeded contradictions, raised zero false alarms across nine non-contradiction cases, and abstained in five cases with insufficient evidence. |
+| [Zephyr ARM fixture](zephyr_case/README.md) and [native simulator replay](docs/NATIVE_ZEPHYR.md) | The ARM bundle passed all eight offline artifact checks. In the separate simulator replay, the verifier confirmed the matching model digest and marked the bundle unverifiable because runtime, certificate, and signer evidence was missing. |
+| [Publisher corroboration](supplemental/openmv-official/README.md#same-release-software-cryptographic-implementation-and-model-evidence) | Supplemental checks corroborate selected claims against publisher artifacts. The same-release OpenMV replay checks three locally authored claims. Withholding flash evidence makes the software version and crypto API checks unverifiable while the ROMFS model digest still verifies. |
+
+The publisher trials cover individual claims. End-to-end verification of a publisher's three-BOM set and accuracy on deployed devices remain unmeasured.
+
 ## Quick start with bundled examples
 
 The bundled examples need only Python 3.10 or later and the pinned Python dependencies. They are controlled synthetic releases, not commercial firmware.
